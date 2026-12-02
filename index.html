@@ -1,373 +1,1678 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="keywords" content="Programmer, مبرمج, Omar Tarshan, عمر طرشان, Eng/ Omar Tarshan, ذكاء اصطناعي, تصميم بصري, Portfolio">
-  <meta name="description" content="الموقع الرسمي للمهندس عمر طرشان - مبرمج ومبدع بصري. أدمج منطق البرمجة بجمال التصميم لأقدم حلولاً مبتكرة في عالم التصميم و العروض التقديمية و البرمجيات.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  
-  <meta property="og:title" content="Eng / Omar Tarshan | Programmer & Visual Creator">
-  <meta property="og:description" content="الموقع الرسمي للمهندس عمر طرشان - مبرمج ومبدع بصري. أدمج منطق البرمجة بجمال التصميم لأقدم حلولاً مبتكرة في عالم التصميم و العروض التقديمية و البرمجيات.">
-  <meta property="og:image" content="https://omartarshan.github.io/My-Portfolio-/images/my-logo-2.webp">
-  <meta property="og:url" content="https://omartarshan.github.io/My-Portfolio-/">
-  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="keywords" content="Software Engineer, Programming Instructor, Web Developer, Visual Creator, Omar Tarshan, Eng/ Omar Tarshan, Mafioso APK, IT-Tracks, Presentations, Portfolio" />
+  <meta name="description" content="Official portfolio of Eng. Omar Tarshan — Software Engineer, Programming Instructor, Web Developer & Visual Creator blending clean code with modern design." />
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://omartarshan.github.io/My-Portfolio-/images/my-logo.png">
+  <!-- Open Graph / Social SEO Meta Tags -->
+  <meta property="og:title" content="Eng. Omar Tarshan | Software Engineer & Programming Instructor" />
+  <meta property="og:description" content="Official portfolio of Eng. Omar Tarshan — Software Engineer, Programming Instructor, Web Developer & Visual Creator." />
+  <meta property="og:image" content="https://omartarshan.github.io/Portfolio/images/my-logo-2.webp" />
+  <meta property="og:url" content="https://omartarshan.github.io/Portfolio/" />
+  <meta property="og:type" content="website" />
 
-  <title>Omar Tarshan Portfolio</title>
-  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Eng. Omar Tarshan | Portfolio" />
+  <meta name="twitter:description" content="Software Engineer, Programming Instructor & Visual Creator." />
+  <meta name="twitter:image" content="https://omartarshan.github.io/Portfolio/images/my-logo.png" />
+
+  <title>Eng. Omar Tarshan | Software Engineer &amp; Programming Instructor</title>
+
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111111',
+            paper: '#FFFFFF',
+            softBg: '#F8F9FA',
+            cobalt: '#2563EB',
+            emeraldBrand: '#10B981',
+            amberBrand: '#F59E0B',
+            coralBrand: '#F43F5E',
+            pastelBlue: '#EFF6FF',
+            pastelGreen: '#ECFDF5',
+            pastelAmber: '#FEF3C7',
+            pastelRose: '#FFF1F2',
+            pastelPurple: '#F3E8FF',
+          }
+        }
+      }
+    };
+  </script>
 
   <style>
+    /* =========================================================
+       DESIGN TOKENS & TYPOGRAPHY
+       ========================================================= */
     :root {
-      --bg: #050505;
-      --neon-blue: #00f2ff;
-      --neon-red: #ff0055;
-    }
-    body {
-      background-color: var(--bg);
-      color: #ffffff;
-      font-family: 'Cairo', sans-serif;
-      scroll-behavior: smooth;
-    }
-    .btn-neon-blue {
-      background: transparent;
-      border: 2px solid var(--neon-blue);
-      color: var(--neon-blue);
-      box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
-      transition: all 0.3s ease;
-    }
-    .btn-neon-blue:hover {
-      background: var(--neon-blue);
-      color: #000;
-      box-shadow: 0 0 30px var(--neon-blue);
-    }
-    .btn-neon-red {
-      background: transparent;
-      border: 2px solid var(--neon-red);
-      color: var(--neon-red);
-      box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
-      transition: all 0.3s ease;
-    }
-    .btn-neon-red:hover {
-      background: var(--neon-red);
-      color: #000;
-      box-shadow: 0 0 30px var(--neon-red);
-    }
-    .social-icon {
-      width: 45px; height: 45px;
-      display: flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 50%; transition: all 0.3s ease;
-    }
-    .social-icon:hover {
-      transform: translateY(-5px);
-      border-color: var(--neon-blue);
-      color: var(--neon-blue);
-      box-shadow: 0 0 15px var(--neon-blue);
-    }
-    .neon-border-blue { border: 2px solid var(--neon-blue); box-shadow: 0 0 15px rgba(0, 242, 255, 0.3); }
-    .work-card { transition: transform 0.4s ease; border: 1px solid rgba(255,255,255,0.1); }
-    .work-card:hover { transform: scale(1.02); border-color: var(--neon-blue); } 
-    .service-card { transition: all 0.4s ease; border: 1px solid rgba(255,255,255,0.05); }
-    .service-card:hover { 
-        transform: translateY(-10px); 
-        border-color: var(--neon-blue); 
-        background: rgba(255,255,255,0.02); 
-    }
-  
-    .site-logo {
-        height: 50px; 
-        width: auto;
-        object-fit: contain;
+      --ink: #111111;
+      --paper: #FFFFFF;
+      --soft-bg: #F8F9FA;
+      --cobalt: #2563EB;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --coral: #F43F5E;
+      --shadow-sm: 4px 4px 0px #111111;
+      --shadow-md: 6px 6px 0px #111111;
+      --shadow-lg: 11px 11px 0px #111111;
     }
 
-    .comparison-slider {
-        position: relative;
-        width: 100%;
-        height: 250px;
-        overflow: hidden;
-        border-radius: 0.75rem;
-        cursor: ew-resize;
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    .comparison-slider img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        pointer-events: none;
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
     }
-    .img-before {
-        z-index: 2;
-        clip-path: inset(0 50% 0 0); 
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
     }
-    .img-after {
-        z-index: 1;
+
+    /* Subtle Hero Dot-Grid Pattern */
+    .hero-dot-grid {
+      background-color: #FFFFFF;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
     }
-    .slider-handle {
-        position: absolute;
-        z-index: 3;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 2px;
-        background: var(--neon-blue);
-        transform: translateX(-50%);
-        box-shadow: 0 0 10px var(--neon-blue);
+
+    /* =========================================================
+       CLEAN EDITORIAL HERO NAME STYLE
+       ========================================================= */
+    .hero-name-clean {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #111111;
     }
-    .slider-handle::after {
-        content: "↔";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 24px;
-        height: 24px;
-        background: var(--neon-blue);
-        color: black;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 12px;
-        font-weight: bold;
+
+    .hero-name-underline {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .hero-name-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 12px;
+      background-color: #DBEAFE;
+      border-bottom: 4px solid #2563EB;
+      border-radius: 4px;
+      z-index: -1;
+      transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease;
+    }
+
+    .hero-name-clean:hover .hero-name-underline::after {
+      height: 18px;
+      background-color: #BFDBFE;
+    }
+
+    /* Floating subtle animation for badges */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* =========================================================
+       SCROLL REVEAL (PLACED BEFORE HOVER RULES SO HOVER WINS!)
+       ========================================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563EB, #10B981, #F59E0B, #F43F5E);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       NEO-BRUTALIST CARDS & UNIFIED LIFT + SHADOW HOVER EFFECT
+       ========================================================= */
+    .neo-card {
+      background-color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Unified Lift + Shadow Hover (High specificity so it works on .reveal.visible too) */
+    .neo-card-hover:hover,
+    .reveal.visible.neo-card-hover:hover {
+      transform: translate(-5px, -7px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .neo-card-hover:active,
+    .reveal.visible.neo-card-hover:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* Smooth zoom for media/illustrations inside any hovered card */
+    .card-media-zoom {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .neo-card-hover:hover .card-media-zoom {
+      transform: scale(1.05);
+    }
+
+    /* Mini stat boxes lift effect */
+    .neo-mini-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .neo-mini-card:hover {
+      transform: translate(-2px, -4px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    /* Featured Mafioso APK Card with Unified Lift + Shadow Effect */
+    .neo-card-mafioso {
+      background-color: #111111;
+      color: #FFFFFF;
+      border: 2.5px solid #111111;
+      border-radius: 24px;
+      box-shadow: 8px 8px 0px #F43F5E;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .neo-card-mafioso:hover {
+      transform: translate(-5px, -8px);
+      box-shadow: 14px 14px 0px #F43F5E;
+    }
+
+    .neo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.18s ease,
+                  color 0.18s ease;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-3px, -4px);
+      box-shadow: 7px 7px 0px var(--ink);
+    }
+
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* Blue Editorial Highlight Span */
+    .highlight-blue {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      padding: 0.05em 0.36em 0.12em;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      display: inline-block;
+      line-height: 1.2;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .highlight-blue:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    /* Navigation Active Link */
+    .nav-item {
+      position: relative;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #F8F9FA;
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .nav-item.active {
+      background-color: #EFF6FF;
+      color: var(--cobalt);
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* Project Filter Pill */
+    .filter-pill {
+      padding: 0.55rem 1.25rem;
+      border-radius: 9999px;
+      border: 2px solid var(--ink);
+      background-color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.875rem;
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .filter-pill:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .filter-pill.active {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0px var(--cobalt);
+    }
+
+    /* About Portrait Frame with Subtle Tilt */
+    .portrait-circle {
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0px var(--ink);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portrait-circle:hover {
+      transform: rotate(-2.5deg) translate(-5px, -6px);
+      box-shadow: 14px 14px 0px var(--cobalt);
+    }
+
+    /* About Feature Square Bullet */
+    .feature-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .feature-row:hover .feature-badge {
+      transform: scale(1.15) rotate(-6deg);
+    }
+
+    /* Modal Pop-In */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-panel-animate {
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .project-item.is-hidden {
+      display: none;
+    }
+
+    /* Toast Notification */
+    #toast-notification {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    #toast-notification.show {
+      transform: translateY(0);
+      opacity: 1;
     }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-cobalt selection:text-white">
 
-  <header class="fixed top-0 inset-x-0 z-50 p-4">
-    <div class="mx-auto max-w-7xl">
-      <div class="bg-black/80 backdrop-blur-lg border border-white/10 rounded-2xl flex items-center justify-between px-6 py-4">
-        <div class="flex items-center">
-          <a href="#">
-            <img src="images/my-logo.png" alt="Omar Tarshan Logo" class="site-logo">
-          </a>
+  <!-- Top Viewport Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. STICKY FLOATING NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-50 px-4 sm:px-6 pt-3 pb-2 bg-white/85 backdrop-blur-md">
+    <nav class="max-w-7xl mx-auto bg-white border-2 border-ink rounded-2xl shadow-[5px_5px_0px_#111111] px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand / Logo -->
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <img
+            src="images/my-logo.png"
+            alt="Omar Tarshan Logo"
+            class="h-10 w-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-10 h-10 rounded-xl bg-cobalt text-white border-2 border-ink shadow-[3px_3px_0px_#111111] flex items-center justify-center font-display font-bold text-base tracking-tight group-hover:-translate-y-0.5 transition-transform">
+            OT.
+          </div>
         </div>
-        <nav class="hidden md:flex gap-8 text-sm font-bold">
-          <a href="#works" class="hover:text-[#00f2ff] transition">الأعمال</a>
-          <a href="#services" class="hover:text-[#ff0055] transition">الخدمات</a>
-          <a href="#about" class="hover:text-[#00f2ff] transition">عني</a>
-          <a href="#contact" class="hover:text-[#ff0055] transition">تواصل</a>
-        </nav>
-        <div class="flex items-center gap-4">
-            <a href="mailto:omarturshan9@gmail.com" class="text-xl hover:text-[#00f2ff] transition hidden sm:block"><i class="fa-solid fa-envelope"></i></a>
-            <a href="#contact" class="btn-neon-blue px-6 py-2 rounded-full font-bold text-sm">ابدأ الآن</a>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold text-ink">Omar Tarshan</span>
+          <span class="block text-[11px] font-bold text-slate-500">Software Engineer &amp; Instructor</span>
+        </div>
+      </a>
+
+      <!-- Center Desktop Navigation Links -->
+      <div class="hidden lg:flex items-center gap-2">
+        <a href="#about" data-section="about" class="nav-item text-sm text-ink">About</a>
+        <a href="#services" data-section="services" class="nav-item text-sm text-ink">Services</a>
+        <a href="#projects" data-section="projects" class="nav-item text-sm text-ink">Projects</a>
+        <a href="#mafioso-apk" data-section="mafioso-apk" class="nav-item text-sm text-coralBrand">Mafioso APK</a>
+        <a href="#contact" data-section="contact" class="nav-item text-sm text-ink">Contact</a>
+      </div>
+
+      <!-- Right Actions: CTA + Hamburger -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex neo-btn bg-ink text-white hover:bg-cobalt px-4 sm:px-5 py-2 text-xs sm:text-sm"
+        >
+          <span>Let's Talk</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="lg:hidden neo-btn bg-white text-ink w-10 h-10 p-0"
+        >
+          <i id="menu-open-icon" class="fa-solid fa-bars text-base"></i>
+          <i id="menu-close-icon" class="fa-solid fa-xmark text-lg hidden"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2.5 bg-white border-2 border-ink rounded-2xl shadow-[6px_6px_0px_#111111] p-4">
+      <div class="flex flex-col gap-2">
+        <a href="#about" onclick="closeMobileMenu()" class="nav-item text-sm text-ink">About</a>
+        <a href="#services" onclick="closeMobileMenu()" class="nav-item text-sm text-ink">Services</a>
+        <a href="#projects" onclick="closeMobileMenu()" class="nav-item text-sm text-ink">Projects</a>
+        <a href="#mafioso-apk" onclick="closeMobileMenu()" class="nav-item text-sm text-coralBrand">Mafioso APK</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="nav-item text-sm text-ink">Contact</a>
+        <div class="pt-2 mt-1 border-t-2 border-slate-100 flex items-center gap-2">
+          <a href="#contact" onclick="closeMobileMenu()" class="neo-btn bg-ink text-white w-full py-2.5 text-sm">Let's Talk</a>
         </div>
       </div>
     </div>
   </header>
 
-  <section class="relative pt-48 pb-20 px-4 overflow-hidden">
-    <div class="absolute top-0 left-0 w-96 h-96 bg-[#00f2ff]/10 blur-[120px]"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#ff0055]/10 blur-[120px]"></div>
-    <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center relative z-10">
-      <div>
-        <h1 class="text-6xl md:text-8xl font-black leading-tight">
-          أصنع <span class="text-[#00f2ff]">المستحيل</span> <br>بلمسة <span class="text-[#ff0055]">إبداع</span>
-        </h1>
-        <p class="text-gray-400 mt-8 text-xl leading-relaxed">
-          ليس مجرد تصميم ، أنا أعيد صياغة الواقع بدمج الأفكار و التخيلات مع الواقع لخلق تجربة بصرية لا تُنسى.
+  <!-- =========================================================
+       2. HERO SECTION (CLEAN BOLD NAME + EDITORIAL STYLE)
+       ========================================================= -->
+  <section id="hero" class="hero-dot-grid pt-12 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Text Column -->
+      <div class="lg:col-span-7 reveal visible">
+        <!-- Availability Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pastelGreen border-2 border-ink shadow-[3px_3px_0px_#111111] mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldBrand opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldBrand"></span>
+          </span>
+          <span class="text-xs sm:text-sm font-bold text-ink">Available for Freelance &amp; Projects</span>
+        </div>
+
+        <!-- Clean Bold Name Display -->
+        <div class="mb-5">
+          <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-slate-500 mb-2">
+            Eng. • Software Engineer &amp; Programming Instructor
+          </span>
+          <h1 class="hero-name-clean text-5xl sm:text-6xl xl:text-[4.25rem]">
+            Omar <span class="hero-name-underline">Tarshan</span><span class="text-cobalt">.</span>
+          </h1>
+        </div>
+
+        <!-- Secondary Headline -->
+        <h2 class="text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold text-ink leading-[1.3] tracking-tight mb-5">
+          <span>Building Clean Code &amp;</span>
+          <span class="highlight-blue mt-1.5">Visual Experiences</span>
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mb-8">
+          Software Engineer, Programming Instructor, Web Developer &amp; Visual Creator — blending clean engineering logic with modern design, interactive apps, and standout presentations.
         </p>
-        <div class="flex gap-4 mt-10">
-          <a href="#works" class="btn-neon-blue px-10 py-4 rounded-xl font-bold">معرض الأعمال</a>
-          <a href="#contact" class="btn-neon-red px-10 py-4 rounded-xl font-bold">تواصل فوري</a>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <a href="#projects" class="neo-btn bg-cobalt text-white px-6 sm:px-7 py-3.5 text-sm sm:text-base">
+            <span>Explore Projects</span>
+            <i class="fa-solid fa-arrow-down text-xs"></i>
+          </a>
+
+          <a href="#mafioso-apk" class="neo-btn bg-coralBrand text-white px-5 sm:px-6 py-3.5 text-sm sm:text-base">
+            <i class="fa-brands fa-android text-base"></i>
+            <span>Get Mafioso APK</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="neo-btn bg-softBg text-ink hover:bg-pastelBlue px-4 sm:px-5 py-3.5 text-xs sm:text-sm"
+            title="Copy Email Address"
+          >
+            <i class="fa-regular fa-copy text-cobalt"></i>
+            <span class="font-mono font-bold">omarturshan9@gmail.com</span>
+          </button>
         </div>
       </div>
-      <div class="relative">
-        <div class="rounded-3xl overflow-hidden neon-border-blue aspect-video">
-          <iframe class="w-full h-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+
+      <!-- Visual Column: Neo-Brutalist Developer & Instructor Profile Card -->
+      <div class="lg:col-span-5 reveal visible">
+        <div class="neo-card neo-card-hover overflow-hidden">
+          <!-- Card Window Top Bar -->
+          <div class="bg-pastelBlue border-b-2 border-ink px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-coralBrand border border-ink"></span>
+              <span class="w-3 h-3 rounded-full bg-amberBrand border border-ink"></span>
+              <span class="w-3 h-3 rounded-full bg-emeraldBrand border border-ink"></span>
+            </div>
+            <span class="text-xs font-mono font-bold text-ink bg-white px-2.5 py-0.5 rounded-md border border-ink">
+              profile.omar
+            </span>
+          </div>
+
+          <!-- Profile Card Content -->
+          <div class="p-6 sm:p-7 bg-white">
+            <div class="flex flex-col sm:flex-row items-center gap-5 mb-6">
+              <div class="w-24 h-24 rounded-full border-2 border-ink shadow-[4px_4px_0px_#111111] overflow-hidden bg-pastelBlue shrink-0 flex items-center justify-center">
+                <img
+                  src="images/portfolio-image.webp"
+                  alt="Eng. Omar Tarshan"
+                  class="w-full h-full object-cover card-media-zoom"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <svg class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="120" height="120" fill="#EFF6FF"/>
+                  <circle cx="60" cy="46" r="22" fill="#2563EB" stroke="#111111" stroke-width="3"/>
+                  <path d="M24 108C24 88 39 76 60 76C81 76 96 88 96 108" fill="#111111"/>
+                  <circle cx="53" cy="44" r="2.5" fill="#FFFFFF"/>
+                  <circle cx="67" cy="44" r="2.5" fill="#FFFFFF"/>
+                  <path d="M54 53C56.5 55.5 63.5 55.5 66 53" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="text-center sm:text-start">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-pastelAmber border border-ink mb-1.5">Egypt • Remote Worldwide</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Eng. Omar Tarshan</h2>
+                <p class="text-sm text-slate-600 font-semibold">Software Engineer &amp; Programming Instructor</p>
+              </div>
+            </div>
+
+            <!-- Role Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelBlue border-2 border-ink text-ink">Software Engineer</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelPurple border-2 border-ink text-ink">Programming Instructor</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelGreen border-2 border-ink text-ink">Web Dev</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelRose border-2 border-ink text-ink">UI/UX</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelAmber border-2 border-ink text-ink">Presentations</span>
+            </div>
+
+            <!-- Quick Stats Strip -->
+            <div class="grid grid-cols-3 gap-2.5 pt-5 border-t-2 border-slate-100">
+              <div class="neo-mini-card p-3 rounded-xl bg-softBg border-2 border-ink text-center">
+                <span class="block text-base sm:text-lg font-extrabold text-cobalt">4K</span>
+                <span class="block text-[11px] font-bold text-slate-600">4K Quality</span>
+              </div>
+              <div class="neo-mini-card p-3 rounded-xl bg-softBg border-2 border-ink text-center">
+                <span class="block text-base sm:text-lg font-extrabold text-emeraldBrand"><i class="fa-solid fa-bolt"></i></span>
+                <span class="block text-[11px] font-bold text-slate-600">Fast Delivery</span>
+              </div>
+              <div class="neo-mini-card p-3 rounded-xl bg-softBg border-2 border-ink text-center">
+                <span class="block text-base sm:text-lg font-extrabold text-coralBrand">&lt;/&gt;</span>
+                <span class="block text-[11px] font-bold text-slate-600">Clean Code</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <section id="about" class="py-24 bg-black/40 border-y border-white/5">
-    <div class="mx-auto max-w-7xl px-4 grid md:grid-cols-2 gap-16 items-center">
-      <div class="order-2 md:order-1">
-        <h2 class="text-4xl font-black mb-6">رؤية بصرية <span class="text-[#00f2ff]">مبتكرة</span></h2>
-        <p class="text-gray-300 text-lg leading-relaxed">
-            محرر و مصمم صور و presentations وصانع محتوى بصري، أجمع بين مهارات التعديل و الابتكار و الرؤية البصرية وقوة الذكاء الاصطناعي لتقديم أعمال فنية تتجاوز الحدود التقليدية.
+  <!-- =========================================================
+       3. ABOUT SECTION ("Who's behind the work?")
+       ========================================================= -->
+  <section id="about" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+      <!-- Left: Circular Portrait Frame -->
+      <div class="lg:col-span-5 flex justify-center reveal">
+        <div class="relative">
+          <div class="animate-float absolute -top-3 -right-3 z-20 px-3.5 py-1.5 rounded-xl bg-amberBrand text-ink border-2 border-ink shadow-[3px_3px_0px_#111111] text-xs font-extrabold">
+            <i class="fa-solid fa-code me-1"></i>
+            <span>Engineer + Instructor</span>
+          </div>
+
+          <div class="portrait-circle w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden bg-pastelBlue flex items-center justify-center relative z-10">
+            <img
+              src="images/portfolio-image.webp"
+              alt="Eng. Omar Tarshan Portrait"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="240" height="240" fill="#EFF6FF"/>
+              <circle cx="120" cy="92" r="42" fill="#2563EB" stroke="#111111" stroke-width="5"/>
+              <path d="M46 218C46 176 76 150 120 150C164 150 194 176 194 218" fill="#111111"/>
+              <circle cx="106" cy="88" r="4.5" fill="#FFFFFF"/>
+              <circle cx="134" cy="88" r="4.5" fill="#FFFFFF"/>
+              <path d="M108 106C113 111 127 111 132 106" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Editorial Bio & 4 Structured Feature Points -->
+      <div class="lg:col-span-7 reveal">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight mb-5">
+          <span>Who's behind</span>
+          <span class="highlight-blue mt-1">the work?</span>
+        </h2>
+
+        <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed mb-8">
+          I'm Eng. Omar Tarshan — a Software Engineer, Programming Instructor, Web Developer, and Visual Creator. I bridge the gap between structured software engineering, teaching the next generation of coders, and crafting responsive web apps, mobile experiences, and crisp presentations.
         </p>
-        <div class="mt-8 space-y-4">
-          <div class="flex items-center gap-4">
-            <div class="w-2 h-2 rounded-full bg-[#00f2ff]"></div>
-            <span>دقة 4K في كل المشاريع</span>
+
+        <div class="space-y-5">
+          <div class="feature-row flex items-start gap-4">
+            <span class="feature-badge bg-cobalt"></span>
+            <div>
+              <h3 class="text-lg font-extrabold text-ink mb-1">Software Engineering &amp; Web Dev</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Building responsive, fast, and interactive web applications and Android apps using HTML, CSS, JavaScript, C++, and modern tooling.
+              </p>
+            </div>
           </div>
-          <div class="flex items-center gap-4">
-            <div class="w-2 h-2 rounded-full bg-[#ff0055]"></div>
-            <span>حلول مبتكرة و رؤية بصرية مبهرة</span>
+
+          <div class="feature-row flex items-start gap-4">
+            <span class="feature-badge bg-emeraldBrand"></span>
+            <div>
+              <h3 class="text-lg font-extrabold text-ink mb-1">Programming Instruction &amp; Mentorship</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Teaching programming fundamentals, C++, Scratch, and problem-solving through structured lessons, hands-on challenges, and clear explanations.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-row flex items-start gap-4">
+            <span class="feature-badge bg-coralBrand"></span>
+            <div>
+              <h3 class="text-lg font-extrabold text-ink mb-1">Visual &amp; Presentation Craft</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Designing executive and academic presentations that communicate complex ideas clearly with modern visual hierarchy.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-row flex items-start gap-4">
+            <span class="feature-badge bg-amberBrand"></span>
+            <div>
+              <h3 class="text-lg font-extrabold text-ink mb-1">Precision &amp; Commitment</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                High attention to detail, 4K visual quality, clean maintainable code, and reliable on-time delivery.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="order-1 md:order-2 flex flex-col items-center gap-4">
-        <h3 class="text-4xl font-black text-[var(--neon-red)] text-center [text-shadow:2px_2px_4px_rgba(0,0,0,0.5)]">Eng / Omar Tarshan</h3>
-        
-        <div class="w-80 h-80 relative">
-          <div class="absolute inset-0 border-4 border-[#00f2ff] rounded-3xl rotate-3"></div>
-          <div class="absolute inset-0 border-4 border-[#ff0055] rounded-3xl -rotate-3"></div>
-          <img src="images/portfolio-image.webp" alt="المصمم" class="relative z-10 rounded-2xl object-cover w-full h-full shadow-2xl">
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SERVICES SECTION (4 Custom SVG Illustrated Cards)
+       ========================================================= -->
+  <section id="services" class="py-20 sm:py-24 px-4 sm:px-6 bg-softBg border-y-2 border-ink">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12 sm:mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-lg bg-white border-2 border-ink shadow-[3px_3px_0px_#111111] text-xs font-extrabold uppercase tracking-wider mb-4">What I Do</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink mb-3">
+          <span>Creative &amp; Technical</span>
+          <span class="highlight-blue mt-1">Services</span>
+        </h2>
+        <p class="text-slate-600 font-medium text-base">
+          Practical digital solutions tailored to make your brand, project, or presentation stand out effortlessly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-7">
+
+        <!-- Service 1: Web Development -->
+        <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
+          <div class="h-48 bg-pastelBlue border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="22" width="204" height="122" rx="12" fill="#111111"/>
+              <rect x="24" y="16" width="204" height="122" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <path d="M24 28C24 21.3726 29.3726 16 36 16H216C222.627 16 228 21.3726 228 28V42H24V28Z" fill="#2563EB" stroke="#111111" stroke-width="2.5"/>
+              <circle cx="40" cy="29" r="4" fill="#F43F5E" stroke="#111111" stroke-width="1.5"/>
+              <circle cx="54" cy="29" r="4" fill="#F59E0B" stroke="#111111" stroke-width="1.5"/>
+              <circle cx="68" cy="29" r="4" fill="#10B981" stroke="#111111" stroke-width="1.5"/>
+              <rect x="40" y="56" width="90" height="32" rx="6" fill="#EFF6FF" stroke="#111111" stroke-width="2"/>
+              <rect x="140" y="56" width="72" height="68" rx="6" fill="#F59E0B" stroke="#111111" stroke-width="2"/>
+              <text x="176" y="96" text-anchor="middle" fill="#111111" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18">&lt;/&gt;</text>
+              <rect x="40" y="96" width="90" height="28" rx="6" fill="#10B981" stroke="#111111" stroke-width="2"/>
+              <rect x="50" y="106" width="48" height="7" rx="3.5" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 bg-white">
+            <h3 class="text-xl font-extrabold text-ink mb-2">Web Development</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Interactive websites, modern portfolios, and responsive web applications engineered for speed and clarity.
+            </p>
+          </div>
+        </article>
+
+        <!-- Service 2: Presentation Design -->
+        <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
+          <div class="h-48 bg-pastelAmber border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="34" y="24" width="196" height="114" rx="10" fill="#111111"/>
+              <rect x="28" y="18" width="196" height="114" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <rect x="42" y="32" width="100" height="12" rx="4" fill="#111111"/>
+              <rect x="42" y="52" width="70" height="7" rx="3.5" fill="#94A3B8"/>
+              <rect x="42" y="70" width="24" height="46" rx="4" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+              <rect x="74" y="84" width="24" height="32" rx="4" fill="#F43F5E" stroke="#111111" stroke-width="2"/>
+              <rect x="106" y="62" width="24" height="54" rx="4" fill="#10B981" stroke="#111111" stroke-width="2"/>
+              <circle cx="176" cy="84" r="28" fill="#FEF3C7" stroke="#111111" stroke-width="2.2"/>
+              <path d="M176 84V56A28 28 0 0 1 204 84H176Z" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+              <path d="M176 84H204A28 28 0 0 1 164 109L176 84Z" fill="#F59E0B" stroke="#111111" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 bg-white">
+            <h3 class="text-xl font-extrabold text-ink mb-2">Presentation Design</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Modern academic and business slide decks with clean layouts and infographics that keep audiences engaged.
+            </p>
+          </div>
+        </article>
+
+        <!-- Service 3: AI Visual Solutions -->
+        <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
+          <div class="h-48 bg-pastelPurple border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M62 48L102 72M62 80L102 80M62 112L102 88" stroke="#111111" stroke-width="2.2"/>
+              <path d="M198 48L158 72M198 80L158 80M198 112L158 88" stroke="#111111" stroke-width="2.2"/>
+              <circle cx="56" cy="48" r="10" fill="#2563EB" stroke="#111111" stroke-width="2.2"/>
+              <circle cx="56" cy="80" r="10" fill="#F59E0B" stroke="#111111" stroke-width="2.2"/>
+              <circle cx="56" cy="112" r="10" fill="#10B981" stroke="#111111" stroke-width="2.2"/>
+              <circle cx="204" cy="48" r="10" fill="#F43F5E" stroke="#111111" stroke-width="2.2"/>
+              <circle cx="204" cy="80" r="10" fill="#2563EB" stroke="#111111" stroke-width="2.2"/>
+              <circle cx="204" cy="112" r="10" fill="#F59E0B" stroke="#111111" stroke-width="2.2"/>
+              <rect x="102" y="48" width="60" height="68" rx="14" fill="#111111"/>
+              <rect x="97" y="43" width="60" height="68" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <rect x="106" y="52" width="42" height="50" rx="9" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+              <text x="127" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20">AI</text>
+              <path d="M130 16L133 24L141 27L133 30L130 38L127 30L119 27L127 24L130 16Z" fill="#F59E0B" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 bg-white">
+            <h3 class="text-xl font-extrabold text-ink mb-2">AI Visual Solutions</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Generative visual assets, concept imagery, and smart content workflows powered by cutting-edge AI tools.
+            </p>
+          </div>
+        </article>
+
+        <!-- Service 4: Programming Instruction -->
+        <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
+          <div class="h-48 bg-pastelGreen border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="34" y="24" width="196" height="114" rx="12" fill="#111111"/>
+              <rect x="28" y="18" width="196" height="114" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <rect x="42" y="34" width="168" height="62" rx="8" fill="#111111"/>
+              <text x="54" y="56" fill="#10B981" font-family="monospace" font-weight="700" font-size="11">&gt; int main() &#123;</text>
+              <text x="64" y="73" fill="#F59E0B" font-family="monospace" font-weight="700" font-size="11">cout &lt;&lt; "Learn";</text>
+              <text x="54" y="88" fill="#10B981" font-family="monospace" font-weight="700" font-size="11">&#125;</text>
+              <rect x="42" y="106" width="84" height="14" rx="5" fill="#2563EB" stroke="#111111" stroke-width="1.8"/>
+              <rect x="134" y="106" width="76" height="14" rx="5" fill="#F43F5E" stroke="#111111" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 bg-white">
+            <h3 class="text-xl font-extrabold text-ink mb-2">Programming Instruction</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Structured C++, Scratch, and CS fundamentals training with practical coding exercises and interactive guidance.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. FEATURED APK DOWNLOAD SPOTLIGHT: MAFIOSO GAME
+       ========================================================= -->
+  <section id="mafioso-apk" class="py-16 sm:py-20 px-4 sm:px-6 bg-white">
+    <div class="max-w-7xl mx-auto reveal">
+      <div class="neo-card-mafioso p-7 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#FFFFFF 1.2px, transparent 1.2px); background-size: 22px 22px;"></div>
+
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-coralBrand text-white border-2 border-white text-xs font-extrabold uppercase tracking-wider">
+                <i class="fa-solid fa-fire"></i>
+                New Release
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emeraldBrand border border-emeraldBrand/50 text-xs font-bold">
+                <i class="fa-brands fa-android"></i>
+                Android Direct APK
+              </span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+              Mafioso — <span class="text-amberBrand">Party Deduction Game</span>
+            </h2>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-6">
+              My newly released Android party game built for intense friend gatherings! Dive into mystery rounds, unique suspect roles, and fast-paced social deduction — packaged directly as a ready-to-install Android APK.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/25 text-xs font-bold text-white">Offline Party Play</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/25 text-xs font-bold text-white">Custom Roles &amp; Clues</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/25 text-xs font-bold text-white">Built with Capacitor</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/25 text-xs font-bold text-white">Free APK</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a
+                href="files/Mafioso.apk"
+                download="Mafioso.apk"
+                onclick="showToast('Downloading Mafioso.apk...')"
+                class="neo-btn bg-emeraldBrand text-ink border-white hover:bg-amberBrand px-7 py-3.5 text-sm sm:text-base shadow-[4px_4px_0px_#FFFFFF]"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span>Download Mafioso APK</span>
+              </a>
+
+              <a
+                href="https://github.com/OmarTarshan/Mafioso"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="neo-btn bg-white text-ink border-white hover:bg-pastelBlue px-5 py-3.5 text-sm sm:text-base shadow-[4px_4px_0px_#2563EB]"
+              >
+                <i class="fa-brands fa-github"></i>
+                <span>View on GitHub</span>
+              </a>
+
+              <button
+                type="button"
+                onclick="openProjectModal('mafioso')"
+                class="neo-btn bg-transparent text-white border-white/60 hover:bg-white hover:text-ink px-5 py-3.5 text-sm shadow-[4px_4px_0px_#F43F5E]"
+              >
+                <span>Game Details</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="w-full max-w-[270px] rounded-2xl bg-gradient-to-br from-coralBrand via-rose-600 to-ink border-2 border-white p-6 text-center shadow-[7px_7px_0px_#F59E0B] transition-all duration-300 hover:-translate-x-1.5 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#F59E0B]">
+              <div class="w-20 h-20 mx-auto rounded-2xl bg-ink border-2 border-white flex items-center justify-center text-4xl text-amberBrand shadow-[4px_4px_0px_#FFFFFF] mb-4">
+                <i class="fa-solid fa-user-secret"></i>
+              </div>
+              <span class="block font-display text-2xl font-extrabold text-white tracking-wide mb-1">MAFIOSO</span>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-ink text-[11px] font-extrabold uppercase tracking-wider mb-4">Android APK • Ready</span>
+              <div class="text-xs text-rose-100 font-semibold border-t border-white/25 pt-3 flex items-center justify-between">
+                <span><i class="fa-brands fa-android me-1 text-emeraldBrand"></i>Android 8+</span>
+                <span><i class="fa-solid fa-shield-halved me-1 text-amberBrand"></i>Direct File</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="services" class="py-24 px-4 bg-black">
-    <div class="mx-auto max-w-7xl">
-        <h2 class="text-4xl font-black mb-16 text-center">الخدمات <span class="text-[#ff0055]">الإبداعية</span></h2>
-        <div class="grid md:grid-cols-3 gap-8 text-right">
-            <div class="service-card p-10 bg-[#0a0a0a] rounded-3xl">
-                <div class="text-[#00f2ff] text-5xl mb-6"><i class="fa-solid fa-display"></i></div>
-                <h3 class="text-2xl font-bold mb-4">تصميم العروض التقديمية</h3>
-                <p class="text-gray-400">بناء Presentations احترافية ومبتكرة تخطف الأنظار وتوصل فكرتك بذكاء.</p>
-            </div>
-            <div class="service-card p-10 bg-[#0a0a0a] rounded-3xl">
-                <div class="text-[#ff0055] text-5xl mb-6"><i class="fa-solid fa-microchip"></i></div>
-                <h3 class="text-2xl font-bold mb-4">حلول الذكاء الاصطناعي</h3>
-                <p class="text-gray-400">توليد العناصر البصرية المتقدمة وتطوير المحتوى باستخدام أحدث تقنيات الـ AI.</p>
-            </div>
-            <div class="service-card p-10 bg-[#0a0a0a] rounded-3xl">
-                <div class="text-[#00f2ff] text-5xl mb-6"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                <h3 class="text-2xl font-bold mb-4">تعديل الصور ورفع الجودة</h3>
-                <p class="text-gray-400">تحسين جودة الصور القديمة أو الضعيفة ومعالجتها فنياً لتصل لأعلى مستويات الدقة.</p>
-            </div>
-        </div>
-    </div>
-  </section>
+  <!-- =========================================================
+       6. PROJECTS SHOWCASE (ALL CARDS WITH UNIFIED LIFT EFFECT)
+       ========================================================= -->
+  <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
 
-  <section id="works" class="py-24 px-4">
-    <div class="mx-auto max-w-7xl">
-      <h2 class="text-4xl font-black mb-16 text-center">مشاريع <span class="text-[#00f2ff]">مختارة</span></h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-        
-        <div class="work-card bg-[#111] rounded-2xl overflow-hidden shadow-xl">
-          <img src="images/pres1-cover.webp" class="w-full aspect-video object-cover" alt="Presentation 1">
-          <div class="p-6 text-right">
-            <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-widest">Presentation</span>
-            <h3 class="font-bold text-xl mt-2">عرض تقديمي: Snail-Transmitted-Diseases</h3>
-            <p class="text-gray-500 text-sm mt-2">تصميم عصري احترافي و جذاب للعين يوصل المعلومات بدقة و يضمن تركيز المتلقي.</p>
-            <a href="https://drive.google.com/file/d/11n9Rxb9c4zQPjF5fvhDgxR-EiQH2oQe5/view?usp=drive_link" target="_blank">
-                معاينة سريعة <i class="fa-solid fa-eye"></i>
+      <!-- Header + Interactive Filter Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-pastelBlue border-2 border-ink shadow-[3px_3px_0px_#111111] text-xs font-extrabold uppercase tracking-wider mb-4">Selected Work</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink">
+            <span>Featured</span>
+            <span class="highlight-blue mt-1">Projects</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Project Categories">
+          <button type="button" class="filter-pill active" data-filter="all" onclick="filterProjects('all')">All</button>
+          <button type="button" class="filter-pill" data-filter="web" onclick="filterProjects('web')">Web Development</button>
+          <button type="button" class="filter-pill" data-filter="games" onclick="filterProjects('games')">Games &amp; APK</button>
+          <button type="button" class="filter-pill" data-filter="presentation" onclick="filterProjects('presentation')">Presentations</button>
+        </div>
+      </div>
+
+      <!-- PROJECTS GRID -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+
+        <!-- PROJECT 1: IT-Tracks (NEW!) -->
+        <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="web">
+          <div class="aspect-[16/10] bg-pastelAmber border-b-2 border-ink relative overflow-hidden">
+            <!-- SWAP SCREENSHOT: images/project-it-tracks.webp -->
+            <img
+              src="images/project-it-tracks.webp"
+              alt="IT-Tracks Programming Guide"
+              class="w-full h-full object-cover card-media-zoom"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Crisp SVG Fallback Mockup -->
+            <div class="hidden w-full h-full p-4 flex items-center justify-center bg-pastelAmber">
+              <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="24" y="18" width="276" height="166" rx="14" fill="#111111"/>
+                <rect x="18" y="12" width="276" height="166" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+                <rect x="18" y="12" width="276" height="30" rx="12" fill="#2563EB" stroke="#111111" stroke-width="2.5"/>
+                <text x="156" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">IT-TRACKS • CODEPATH</text>
+                <rect x="32" y="54" width="76" height="50" rx="8" fill="#EFF6FF" stroke="#111111" stroke-width="2"/>
+                <text x="70" y="84" text-anchor="middle" fill="#2563EB" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13">WEB</text>
+                <rect x="118" y="54" width="76" height="50" rx="8" fill="#ECFDF5" stroke="#111111" stroke-width="2"/>
+                <text x="156" y="84" text-anchor="middle" fill="#10B981" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13">AI</text>
+                <rect x="204" y="54" width="76" height="50" rx="8" fill="#FFF1F2" stroke="#111111" stroke-width="2"/>
+                <text x="242" y="84" text-anchor="middle" fill="#F43F5E" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12">CYBER</text>
+                <rect x="32" y="114" width="248" height="46" rx="8" fill="#FEF3C7" stroke="#111111" stroke-width="2"/>
+                <rect x="46" y="128" width="120" height="8" rx="4" fill="#111111"/>
+                <rect x="46" y="142" width="84" height="6" rx="3" fill="#64748B"/>
+                <rect x="208" y="126" width="58" height="22" rx="6" fill="#2563EB" stroke="#111111" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-amberBrand text-ink border-2 border-ink text-[11px] font-extrabold shadow-[2px_2px_0px_#111111]">Web Platform</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink mb-2">IT-Tracks — CodePath Guide</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Interactive Arabic programming tracks guide covering Web, Mobile, AI, Cybersecurity, Game Dev &amp; Data Science with roadmaps and free resources.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">HTML5</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Tailwind CSS</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">JavaScript</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-4 border-t-2 border-slate-100">
+              <a href="https://omartarshan.github.io/IT-Tracks/" target="_blank" rel="noopener noreferrer" class="neo-btn bg-cobalt text-white flex-1 py-2.5 text-xs sm:text-sm">
+                <span>Live Preview</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+              <button type="button" onclick="openProjectModal('ittracks')" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-4 py-2.5 text-xs sm:text-sm">
+                Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: Mafioso Android Game APK -->
+        <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="games">
+          <div class="aspect-[16/10] bg-ink border-b-2 border-ink relative overflow-hidden">
+            <img
+              src="images/project-mafioso.webp"
+              alt="Mafioso Android Game"
+              class="w-full h-full object-cover card-media-zoom"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full p-4 flex items-center justify-center bg-gradient-to-br from-ink via-slate-900 to-rose-950">
+              <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="24" y="18" width="276" height="166" rx="14" fill="#F43F5E"/>
+                <rect x="18" y="12" width="276" height="166" rx="14" fill="#111111" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="156" cy="76" r="32" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="156" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22">M</text>
+                <text x="156" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" letter-spacing="3">MAFIOSO</text>
+                <rect x="106" y="148" width="100" height="16" rx="8" fill="#10B981"/>
+                <text x="156" y="160" text-anchor="middle" fill="#111111" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9">ANDROID APK</text>
+              </svg>
+            </div>
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-coralBrand text-white border-2 border-ink text-[11px] font-extrabold shadow-[2px_2px_0px_#111111]">Android APK</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink mb-2">Mafioso — Android Game (APK)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Interactive social deduction party game built for friends with custom roles, mystery rounds, and direct Android APK installation.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Android APK</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Capacitor</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">JavaScript</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-4 border-t-2 border-slate-100">
+              <a href="files/Mafioso.apk" download="Mafioso.apk" onclick="showToast('Downloading Mafioso.apk...')" class="neo-btn bg-emeraldBrand text-ink hover:bg-amberBrand flex-1 py-2.5 text-xs sm:text-sm">
+                <i class="fa-solid fa-download text-xs"></i>
+                <span>Download APK</span>
+              </a>
+              <button type="button" onclick="openProjectModal('mafioso')" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-4 py-2.5 text-xs sm:text-sm">
+                Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: Focus Web App -->
+        <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="web">
+          <div class="aspect-[16/10] bg-pastelBlue border-b-2 border-ink relative overflow-hidden">
+            <img
+              src="images/project-focus.webp"
+              alt="Focus Productivity Web App"
+              class="w-full h-full object-cover card-media-zoom"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full p-4 flex items-center justify-center bg-pastelBlue">
+              <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="24" y="18" width="276" height="166" rx="14" fill="#111111"/>
+                <rect x="18" y="12" width="276" height="166" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+                <rect x="18" y="12" width="276" height="30" rx="12" fill="#111111"/>
+                <circle cx="36" cy="27" r="4" fill="#F43F5E"/>
+                <circle cx="50" cy="27" r="4" fill="#F59E0B"/>
+                <circle cx="64" cy="27" r="4" fill="#10B981"/>
+                <text x="165" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">FOCUS APP</text>
+                <circle cx="156" cy="102" r="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="6"/>
+                <text x="156" y="109" text-anchor="middle" fill="#111111" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22">25:00</text>
+                <rect x="116" y="152" width="80" height="16" rx="8" fill="#10B981" stroke="#111111" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-[11px] font-extrabold text-cobalt shadow-[2px_2px_0px_#111111]">Web App</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink mb-2">Focus — Productivity Web App</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                A clean, distraction-free web application built to boost study and work focus with intuitive controls and responsive design.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">HTML5</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">CSS3</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">JavaScript</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-4 border-t-2 border-slate-100">
+              <a href="https://omartarshan.github.io/Focus/" target="_blank" rel="noopener noreferrer" class="neo-btn bg-cobalt text-white flex-1 py-2.5 text-xs sm:text-sm">
+                <span>Live Preview</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+              <button type="button" onclick="openProjectModal('focus')" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-4 py-2.5 text-xs sm:text-sm">
+                Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: IT 201 Academic Web Project -->
+        <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="web">
+          <div class="aspect-[16/10] bg-pastelGreen border-b-2 border-ink relative overflow-hidden">
+            <img
+              src="images/project-it201.webp"
+              alt="IT 201 Academic Web Project"
+              class="w-full h-full object-cover card-media-zoom"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full p-4 flex items-center justify-center bg-pastelGreen">
+              <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="24" y="18" width="276" height="166" rx="14" fill="#111111"/>
+                <rect x="18" y="12" width="276" height="166" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+                <rect x="18" y="12" width="276" height="30" rx="12" fill="#10B981" stroke="#111111" stroke-width="2.5"/>
+                <text x="156" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">IT 201 • WEB PORTAL</text>
+                <rect x="34" y="56" width="244" height="34" rx="8" fill="#ECFDF5" stroke="#111111" stroke-width="2"/>
+                <rect x="46" y="69" width="120" height="8" rx="4" fill="#111111"/>
+                <rect x="34" y="102" width="116" height="60" rx="8" fill="#EFF6FF" stroke="#111111" stroke-width="2"/>
+                <rect x="162" y="102" width="116" height="60" rx="8" fill="#FEF3C7" stroke="#111111" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-[11px] font-extrabold text-emeraldBrand shadow-[2px_2px_0px_#111111]">Web App</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink mb-2">IT 201 — Academic Web Project</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Structured academic web project demonstrating clean layout architecture, interactive UI components, and responsive web fundamentals.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">HTML</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">CSS</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">JavaScript</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-4 border-t-2 border-slate-100">
+              <a href="https://omartarshan.github.io/IT_201_Mid/" target="_blank" rel="noopener noreferrer" class="neo-btn bg-cobalt text-white flex-1 py-2.5 text-xs sm:text-sm">
+                <span>Live Preview</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+              <button type="button" onclick="openProjectModal('it201')" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-4 py-2.5 text-xs sm:text-sm">
+                Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: Snail-Transmitted Diseases (Presentation) -->
+        <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="presentation">
+          <div class="aspect-[16/10] bg-pastelAmber border-b-2 border-ink relative overflow-hidden">
+            <img
+              src="images/pres1-cover.webp"
+              alt="Snail-Transmitted Diseases Presentation"
+              class="w-full h-full object-cover card-media-zoom"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full p-4 flex items-center justify-center bg-pastelAmber">
+              <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="26" y="22" width="272" height="160" rx="12" fill="#111111"/>
+                <rect x="20" y="16" width="272" height="160" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+                <rect x="36" y="34" width="130" height="14" rx="4" fill="#2563EB"/>
+                <rect x="36" y="56" width="104" height="8" rx="4" fill="#111111"/>
+                <rect x="36" y="72" width="84" height="6" rx="3" fill="#94A3B8"/>
+                <circle cx="222" cy="96" r="44" fill="#EFF6FF" stroke="#111111" stroke-width="2.5"/>
+                <path d="M222 72V120M198 96H246" stroke="#F43F5E" stroke-width="8" stroke-linecap="round"/>
+                <rect x="36" y="114" width="118" height="40" rx="8" fill="#FEF3C7" stroke="#111111" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-[11px] font-extrabold text-amberBrand shadow-[2px_2px_0px_#111111]">Presentation</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink mb-2">Snail-Transmitted Diseases</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Modern, visually engaging scientific presentation crafted for maximum clarity and audience retention.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Presentation</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Visual Design</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Infographics</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-4 border-t-2 border-slate-100">
+              <a href="https://docs.google.com/viewer?url=https://omartarshan.github.io/Portfolio/files/presentation-1.pdf&embedded=true" target="_blank" rel="noopener noreferrer" class="neo-btn bg-ink text-white hover:bg-cobalt flex-1 py-2.5 text-xs sm:text-sm">
+                <span>View Deck</span>
+                <i class="fa-regular fa-eye text-xs"></i>
+              </a>
+              <button type="button" onclick="openProjectModal('pres1')" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-4 py-2.5 text-xs sm:text-sm">
+                Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 6: Vitamin A (Presentation) -->
+        <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="presentation">
+          <div class="aspect-[16/10] bg-pastelPurple border-b-2 border-ink relative overflow-hidden">
+            <img
+              src="images/pres2-cover.webp"
+              alt="Vitamin A Presentation"
+              class="w-full h-full object-cover card-media-zoom"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full p-4 flex items-center justify-center bg-pastelPurple">
+              <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="26" y="22" width="272" height="160" rx="12" fill="#111111"/>
+                <rect x="20" y="16" width="272" height="160" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+                <circle cx="88" cy="96" r="44" fill="#F59E0B" stroke="#111111" stroke-width="2.5"/>
+                <text x="88" y="109" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="38">A</text>
+                <rect x="152" y="46" width="118" height="14" rx="4" fill="#111111"/>
+                <rect x="152" y="72" width="102" height="8" rx="4" fill="#94A3B8"/>
+                <rect x="152" y="90" width="84" height="8" rx="4" fill="#94A3B8"/>
+                <rect x="152" y="114" width="114" height="36" rx="8" fill="#ECFDF5" stroke="#111111" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-[11px] font-extrabold text-amberBrand shadow-[2px_2px_0px_#111111]">Presentation</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink mb-2">Vitamin A — Educational Deck</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Clean, structured educational deck turning dense scientific data into digestible visual slides.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Presentation</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Layout</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-softBg border border-ink text-[11px] font-bold">Typography</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pt-4 border-t-2 border-slate-100">
+              <a href="https://docs.google.com/viewer?url=https://omartarshan.github.io/Portfolio/files/presentation-2.pdf&embedded=true" target="_blank" rel="noopener noreferrer" class="neo-btn bg-ink text-white hover:bg-cobalt flex-1 py-2.5 text-xs sm:text-sm">
+                <span>View Deck</span>
+                <i class="fa-regular fa-eye text-xs"></i>
+              </a>
+              <button type="button" onclick="openProjectModal('pres2')" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-4 py-2.5 text-xs sm:text-sm">
+                Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 7: GitHub / Upcoming Projects Slot -->
+        <article class="project-item neo-card neo-card-hover border-dashed bg-softBg p-6 sm:p-7 flex flex-col justify-between hover:bg-pastelBlue/60 reveal" data-category="web">
+          <div>
+            <div class="card-media-zoom w-14 h-14 rounded-2xl bg-white border-2 border-ink shadow-[4px_4px_0px_#111111] flex items-center justify-center text-2xl text-ink mb-5">
+              <i class="fa-brands fa-github"></i>
+            </div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-pastelAmber border border-ink text-[11px] font-extrabold mb-3">Open Source &amp; Next Slot</span>
+            <h3 class="text-xl font-extrabold text-ink mb-2">More Projects on GitHub</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Explore additional repositories, experiments, and upcoming web applications — or duplicate this card to showcase your next launch.
+            </p>
+          </div>
+          <div class="pt-4 border-t-2 border-dashed border-slate-300">
+            <a href="https://github.com/omartarshan" target="_blank" rel="noopener noreferrer" class="neo-btn bg-ink text-white hover:bg-cobalt w-full py-3 text-sm">
+              <i class="fa-brands fa-github"></i>
+              <span>Visit GitHub Profile</span>
             </a>
           </div>
-        </div>
+        </article>
 
-        <div class="work-card bg-[#111] rounded-2xl overflow-hidden shadow-xl">
-          <img src="images/pres2-cover.webp" class="w-full aspect-video object-cover" alt="Presentation 2">
-          <div class="p-6 text-right">
-            <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-widest">Presentation</span>
-            <h3 class="font-bold text-xl mt-2">عرض تقديمي: Vitamin A </h3>
-            <p class="text-gray-500 text-sm mt-2">تصميم عصري احترافي و جذاب للعين يوصل المعلومات بدقة و يضمن تركيز المتلقي.</p>
-            <a href="https://drive.google.com/file/d/1MHu9hS-AsST29Tmg8a0eVlY4eJ8NgJ_S/view?usp=drive_link" target="_blank">
-                معاينة سريعة <i class="fa-solid fa-eye"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="work-card bg-[#111] rounded-2xl overflow-hidden shadow-xl">
-          <div class="comparison-slider" id="imageSlider">
-            <div class="absolute inset-0 z-1">
-                <img src="images/image-enhanced.webp" class="w-full h-full object-cover" alt="After">
-                <span class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-md text-[var(--neon-blue)] text-xs px-2 py-1 rounded border border-[var(--neon-blue)]">After</span>
-            </div>
-            <div class="img-before absolute inset-0 z-2" id="beforeImage">
-                <img src="images/image-original.webp" class="w-full h-full object-cover" alt="Original">
-                <span class="absolute bottom-4 right-4 bg-black/50 backdrop-blur-md text-white text-xs px-2 py-1 rounded border border-white/30">Original</span>
-            </div>
-            <div class="slider-handle" id="sliderHandle"></div>
-          </div>
-          <div class="p-6 text-right">
-            <span class="text-[#ff0055] text-xs font-bold uppercase tracking-widest">Image Enhancement</span>
-            <h3 class="font-bold text-xl mt-2">معالجة الصور (اسحب الشريط)</h3>
-            <p class="text-gray-500 text-sm mt-1">تجربة حية لرفع جودة الصور و التعديل عليها و إحياء الصور القديمة.</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <footer id="contact" class="py-20 border-t border-white/10 bg-black">
-    <div class="mx-auto max-w-7xl px-4 text-center">
-      <div class="flex justify-center mb-8">
-        <img src="images/my-logo.png" alt="Omar Tarshan Logo" class="opacity-80 hover:opacity-100 transition-opacity" style="height: 250px; width: auto; object-fit: contain;">
-      </div>
-      <h2 class="text-5xl font-black mb-10">لنبدأ <span class="text-[#ff0055]">الرحلة</span> الآن</h2>
-      <div class="flex flex-col items-center gap-8">
-        <div class="flex flex-wrap justify-center gap-6">
-          <a href="https://api.whatsapp.com/send?phone=201097463663" class="btn-neon-blue px-8 py-3 rounded-xl font-bold flex items-center gap-2">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-          </a>
-          <a href="mailto:omarturshan9@gmail.com" class="btn-neon-red px-8 py-3 rounded-xl font-bold flex items-center gap-2">
-            <i class="fa-solid fa-envelope"></i> Email Me
-          </a>
-        </div>
-        <div class="flex justify-center gap-6 mt-4">
-            <a href="https://linkedin.com/in/omartarshan" class="social-icon text-2xl" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://www.facebook.com/omar.tarshan.2025" class="social-icon text-2xl" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://instagram.com/omar_tarshan" class="social-icon text-2xl" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-      </div>
-      <p class="mt-16 text-gray-600 text-sm">
-        جميع الحقوق محفوظة لـ Eng/ Omar Tarshan &copy; 2026
-      </p>
-    </div>
+  <!-- =========================================================
+       7. CONTACT CTA & FOOTER (WITH LOGO + QR CODE SHOWCASE)
+       ========================================================= -->
+  <footer id="contact" class="bg-softBg border-t-2 border-ink pt-16 sm:pt-20 pb-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
 
-    <section class="py-16 text-center bg-black/30 backdrop-blur-sm border-t border-white/5">
-        <div class="container mx-auto px-6">
-            <h2 class="text-2xl font-bold mb-2 text-white uppercase tracking-wider">Contact With Me</h2>
-            <p class="text-gray-400 mb-8 text-sm">Scan this code to access all my social profiles</p>
-            <div class="relative inline-block group">
-                <div class="absolute -inset-1 bg-gradient-to-r from-[#00f2ff] to-[#7000ff] rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-                <div class="relative bg-white p-3 rounded-2xl inline-block shadow-2xl">
-                    <img src="images/my-qr.png" alt="Omar Tarshan QR Code" class="w-40 h-40 md:w-48 md:h-48 rounded-lg">
-                </div>
-            </div>
-            <div class="mt-6">
-                <span class="text-[10px] text-[#00f2ff] font-mono uppercase tracking-[0.5em]">Scan & Follow</span>
-            </div>
+      <!-- Bold Contact CTA Card -->
+      <div class="neo-card neo-card-hover bg-white p-7 sm:p-12 mb-14 text-center relative overflow-hidden reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-pastelBlue border-2 border-ink text-xs font-extrabold text-cobalt mb-5">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span>Start a Conversation</span>
         </div>
-    </section>
+
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink mb-4">
+          <span>Let's build something</span>
+          <span class="highlight-blue mt-1">great together</span>
+        </h2>
+
+        <p class="text-slate-600 font-medium text-base sm:text-lg max-w-xl mx-auto mb-8">
+          Have a website idea, a presentation that needs polish, or a programming training request? Reach out directly and let's make it happen.
+        </p>
+
+        <!-- Direct Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-8">
+          <a href="https://api.whatsapp.com/send?phone=201097463663" target="_blank" rel="noopener noreferrer" class="neo-btn bg-emeraldBrand text-white px-6 py-3.5 text-sm sm:text-base">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <a href="mailto:omarturshan9@gmail.com" class="neo-btn bg-cobalt text-white px-6 py-3.5 text-sm sm:text-base">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email Me</span>
+          </a>
+
+          <button type="button" onclick="copyEmail()" class="neo-btn bg-white text-ink hover:bg-pastelAmber px-5 py-3.5 text-sm sm:text-base">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy Email</span>
+          </button>
+        </div>
+
+        <!-- Social Media Neo-Brutalist Buttons -->
+        <div class="flex items-center justify-center gap-3">
+          <a href="https://linkedin.com/in/omartarshan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="neo-btn bg-white hover:bg-cobalt hover:text-white w-12 h-12 p-0 text-lg">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/omartarshan" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="neo-btn bg-white hover:bg-ink hover:text-white w-12 h-12 p-0 text-lg">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.facebook.com/omar.tarshan.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="neo-btn bg-white hover:bg-cobalt hover:text-white w-12 h-12 p-0 text-lg">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com/omar_tarshan" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="neo-btn bg-white hover:bg-coralBrand hover:text-white w-12 h-12 p-0 text-lg">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Brand + QR Code Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 border-t-2 border-ink reveal">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start">
+          <div class="flex items-center gap-4 mb-4">
+            <img
+              src="images/my-logo.png"
+              alt="Omar Tarshan Logo"
+              class="h-16 w-auto object-contain shrink-0"
+            />
+            <div>
+              <span class="block text-xl font-extrabold text-ink">Eng. Omar Tarshan</span>
+              <span class="block text-sm font-semibold text-slate-600">Software Engineer • Programming Instructor • Visual Creator</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center lg:justify-start gap-5 text-sm font-bold text-slate-700 my-4">
+            <a href="#hero" class="hover:text-cobalt transition-colors">Home</a>
+            <a href="#about" class="hover:text-cobalt transition-colors">About</a>
+            <a href="#services" class="hover:text-cobalt transition-colors">Services</a>
+            <a href="#projects" class="hover:text-cobalt transition-colors">Projects</a>
+            <a href="#mafioso-apk" class="hover:text-coralBrand transition-colors">Mafioso APK</a>
+          </div>
+
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-2">
+            All rights reserved to Eng. Omar Tarshan &copy; 2026
+          </p>
+        </div>
+
+        <!-- QR Code Card Column -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="neo-card neo-card-hover bg-white p-5 flex items-center gap-5 max-w-sm w-full">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl border-2 border-ink bg-white p-2 shrink-0 flex items-center justify-center overflow-hidden">
+              <img
+                src="images/my-qr.png"
+                alt="Omar Tarshan QR Code"
+                class="w-full h-full object-contain rounded-md card-media-zoom"
+              />
+            </div>
+
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-pastelGreen border border-ink text-[11px] font-extrabold mb-2">Quick Access</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-ink mb-1">Scan to Connect</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Point your phone camera to access all my social links and contact info instantly.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </footer>
 
-  <script>
-    const slider = document.getElementById('imageSlider');
-    const beforeImage = document.getElementById('beforeImage');
-    const handle = document.getElementById('sliderHandle');
-    let isResizing = false;
+  <!-- =========================================================
+       8. PROJECT QUICK-VIEW MODAL
+       ========================================================= -->
+  <div id="project-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm" onclick="handleModalBackdrop(event)">
+    <div id="modal-panel" class="neo-card bg-white max-w-xl w-full overflow-hidden shadow-[10px_10px_0px_#111111]">
+      <div class="bg-pastelBlue border-b-2 border-ink px-6 py-4 flex items-center justify-between gap-4">
+        <span id="modal-category" class="px-3 py-1 rounded-lg bg-white border-2 border-ink text-xs font-extrabold text-cobalt">Category</span>
+        <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="neo-btn bg-white hover:bg-coralBrand hover:text-white w-9 h-9 p-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-    const updateSlider = (clientX) => {
-        if (!isResizing) return;
-        const rect = slider.getBoundingClientRect();
-        let position = ((clientX - rect.left) / rect.width) * 100;
-        if (position < 0) position = 0;
-        if (position > 100) position = 100;
-        handle.style.left = `${position}%`;
-        beforeImage.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+      <div class="p-6 sm:p-7">
+        <h3 id="modal-title" class="text-2xl font-extrabold text-ink mb-3">Project Title</h3>
+        <p id="modal-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
+
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Key Highlights</h4>
+        <ul id="modal-highlights" class="space-y-2 mb-6 text-sm font-semibold text-ink"></ul>
+
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Tools &amp; Stack</h4>
+        <div id="modal-tags" class="flex flex-wrap gap-2 mb-7"></div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t-2 border-slate-100">
+          <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="neo-btn bg-cobalt text-white px-6 py-3 text-sm flex-1">
+            <span id="modal-cta-label">Open Project</span>
+            <i id="modal-cta-icon" class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+          <button type="button" onclick="closeProjectModal()" class="neo-btn bg-white text-ink px-5 py-3 text-sm">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       9. TOAST NOTIFICATION & BACK-TO-TOP BUTTON
+       ========================================================= -->
+  <div id="toast-notification" class="fixed bottom-6 start-6 z-[90] bg-ink text-white border-2 border-ink rounded-xl shadow-[5px_5px_0px_#2563EB] px-4 py-3 flex items-center gap-3 text-sm font-bold pointer-events-none">
+    <span class="w-6 h-6 rounded-full bg-emeraldBrand text-ink flex items-center justify-center text-xs shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <span id="toast-text">Email copied to clipboard!</span>
+  </div>
+
+  <button
+    id="back-to-top"
+    type="button"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="Back to top"
+    class="hidden fixed bottom-6 end-6 z-[70] neo-btn bg-amberBrand text-ink w-12 h-12 p-0 text-base"
+  >
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- =========================================================
+       JAVASCRIPT: MODAL, FILTER, SCROLL EFFECTS & CLIPBOARD
+       ========================================================= -->
+  <script>
+    const PROJECT_DETAILS = {
+      ittracks: {
+        url: 'https://omartarshan.github.io/IT-Tracks/',
+        isDownload: false,
+        ctaLabel: 'Open IT-Tracks Live',
+        category: 'Web Platform • CodePath',
+        title: 'IT-Tracks — Programming Tracks Roadmap Guide',
+        summary: 'A clean, Neo-Brutalist Arabic web guide (مسارك البرمجي) built to help CS & IT students pick their specialization without confusion across 6 major software tracks.',
+        tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Custom SVGs', 'SPA Routing'],
+        highlights: [
+          'Covers Web Dev, Mobile Apps, Cybersecurity, AI, Game Dev & Data Science',
+          'Step-by-step roadmaps, core tools, and curated free Arabic & English resources',
+          'Fast single-page hash navigation with custom Neo-Brutalist SVG illustrations'
+        ]
+      },
+      mafioso: {
+        url: 'files/Mafioso.apk',
+        isDownload: true,
+        ctaLabel: 'Download Mafioso APK',
+        category: 'Android Game • APK',
+        title: 'Mafioso — Social Deduction Party Game',
+        summary: 'A custom-built interactive social deduction game designed for group hangouts. Features unique suspect rosters, thrilling clue rounds, and smooth mobile gameplay packaged directly as an Android APK.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Capacitor', 'Android APK'],
+        highlights: [
+          'Direct Android APK ready to install and play with friends',
+          'Engaging mystery rounds with non-repetitive roles and clues',
+          'Responsive mobile-first UI built with web tech & Capacitor'
+        ]
+      },
+      focus: {
+        url: 'https://omartarshan.github.io/Focus/',
+        isDownload: false,
+        ctaLabel: 'Open Live Preview',
+        category: 'Web Application',
+        title: 'Focus — Productivity & Focus Web App',
+        summary: 'A lightweight, distraction-free web application built to help students and professionals maintain deep focus sessions with clean visual feedback.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
+        highlights: [
+          'Clean, zero-clutter user interface tailored for deep work',
+          'Smooth JavaScript timer and interactive state controls',
+          'Fully responsive layout across desktop, tablet, and mobile'
+        ]
+      },
+      it201: {
+        url: 'https://omartarshan.github.io/IT_201_Mid/',
+        isDownload: false,
+        ctaLabel: 'Open Live Preview',
+        category: 'Web Development',
+        title: 'IT 201 — Academic Web Project',
+        summary: 'A structured university web development project built to demonstrate strong front-end fundamentals, semantic HTML, modern styling, and interactive behaviors.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Academic'],
+        highlights: [
+          'Well-organized semantic structure and clear visual hierarchy',
+          'Custom styling and responsive grid layout',
+          'Interactive JavaScript features deployed live on GitHub Pages'
+        ]
+      },
+      pres1: {
+        url: 'https://docs.google.com/viewer?url=https://omartarshan.github.io/Portfolio/files/presentation-1.pdf&embedded=true',
+        isDownload: false,
+        ctaLabel: 'View Presentation',
+        category: 'Presentation',
+        title: 'Snail-Transmitted Diseases (Scientific Deck)',
+        summary: 'A modern medical and scientific presentation designed to turn complex biological information into an engaging, easy-to-follow visual story.',
+        tags: ['Presentation Design', 'Infographics', 'Visual Hierarchy'],
+        highlights: [
+          'Clean slide architecture with balanced whitespace',
+          'Custom visual cues and readable typography for live presenting',
+          'High-resolution export ready for projectors and online sharing'
+        ]
+      },
+      pres2: {
+        url: 'https://docs.google.com/viewer?url=https://omartarshan.github.io/Portfolio/files/presentation-2.pdf&embedded=true',
+        isDownload: false,
+        ctaLabel: 'View Presentation',
+        category: 'Presentation',
+        title: 'Vitamin A — Educational Deck',
+        summary: 'An educational health presentation crafted with consistent color coding, structured layouts, and concise visual summaries.',
+        tags: ['Presentation Design', 'Layout', 'Typography'],
+        highlights: [
+          'Consistent visual identity across all slides',
+          'Digestible bullet layouts replacing heavy walls of text',
+          'Accessible, modern color contrast for effortless reading'
+        ]
+      }
     };
 
-    handle.addEventListener('mousedown', (e) => {
-        isResizing = true;
-        e.preventDefault(); 
+    let activeModalKey = null;
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const isHidden = drawer.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+    }
+
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === category);
+      });
+
+      document.querySelectorAll('.project-item').forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('is-hidden', !match);
+      });
+    }
+
+    function openProjectModal(key) {
+      const data = PROJECT_DETAILS[key];
+      if (!data) return;
+
+      activeModalKey = key;
+
+      document.getElementById('modal-category').textContent = data.category;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-summary').textContent = data.summary;
+
+      const listEl = document.getElementById('modal-highlights');
+      listEl.innerHTML = data.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-md bg-pastelGreen border border-ink text-emeraldBrand flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+            <i class="fa-solid fa-check"></i>
+          </span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const tagsEl = document.getElementById('modal-tags');
+      tagsEl.innerHTML = data.tags.map(tag => `
+        <span class="px-3 py-1 rounded-lg bg-softBg border-2 border-ink text-xs font-bold text-ink">${tag}</span>
+      `).join('');
+
+      const linkEl = document.getElementById('modal-live-link');
+      const labelEl = document.getElementById('modal-cta-label');
+      const iconEl = document.getElementById('modal-cta-icon');
+
+      linkEl.href = data.url;
+      labelEl.textContent = data.ctaLabel || 'Open Project';
+
+      if (data.isDownload) {
+        linkEl.setAttribute('download', 'Mafioso.apk');
+        linkEl.removeAttribute('target');
+        iconEl.className = 'fa-solid fa-download text-xs';
+        linkEl.onclick = () => showToast('Downloading Mafioso.apk...');
+      } else {
+        linkEl.removeAttribute('download');
+        linkEl.setAttribute('target', '_blank');
+        iconEl.className = 'fa-solid fa-arrow-up-right-from-square text-xs';
+        linkEl.onclick = null;
+      }
+
+      const modal = document.getElementById('project-modal');
+      const panel = document.getElementById('modal-panel');
+      modal.classList.remove('hidden');
+      panel.classList.remove('modal-panel-animate');
+      void panel.offsetWidth;
+      panel.classList.add('modal-panel-animate');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      activeModalKey = null;
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdrop(event) {
+      if (event.target.id === 'project-modal') {
+        closeProjectModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeModalKey) {
+        closeProjectModal();
+      }
     });
 
-    window.addEventListener('mouseup', () => isResizing = false);
-    window.addEventListener('mousemove', (e) => updateSlider(e.clientX));
+    let toastTimer = null;
 
-    handle.addEventListener('touchstart', () => isResizing = true);
-    window.addEventListener('touchend', () => isResizing = false);
-    window.addEventListener('touchmove', (e) => {
-        updateSlider(e.touches[0].clientX);
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'omarturshan9@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(textarea);
+      }
+      showToast('Email copied: omarturshan9@gmail.com');
+    }
+
+    function initScrollEffects() {
+      const progressBar = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+      const sections = ['about', 'services', 'mafioso-apk', 'projects', 'contact'];
+      const navLinks = document.querySelectorAll('header nav a[data-section]');
+
+      const onScroll = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${progress}%`;
+
+        backToTop.classList.toggle('hidden', scrollTop < 420);
+
+        let currentSection = '';
+        sections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && scrollTop >= el.offsetTop - 160) {
+            currentSection = id;
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.section === currentSection);
+        });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initScrollEffects();
     });
   </script>
 </body>
 </html>
-
-
-
-
