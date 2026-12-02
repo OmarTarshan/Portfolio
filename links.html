@@ -1,71 +1,880 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omar Tarshan | Links</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { background-color: #050505; color: white; font-family: 'Inter', sans-serif; }
-        .link-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(0, 242, 255, 0.1);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .link-card:hover {
-            transform: scale(1.02);
-            background: rgba(0, 242, 255, 0.08);
-            border-color: #00f2ff;
-            box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a12" />
+  <meta name="description" content="Eng. Omar Tarshan — Software Engineer, Programming Instructor, Front-End Developer, Presentation Designer, Photo Editor & Visual Artist." />
+  <title>Omar Tarshan | Portfolio &amp; Links</title>
+  <style>
+    :root {
+      --bg-0: #070a12;
+      --bg-1: #0d1320;
+      --surface: rgba(16, 23, 38, 0.78);
+      --surface-hover: rgba(22, 31, 51, 0.94);
+      --border: rgba(255, 255, 255, 0.08);
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --sky: #38bdf8;
+      --teal: #2dd4bf;
+      --emerald: #34d399;
+      --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-0);
+      color: var(--text-0);
+      font-family: var(--font);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 14% 12%, rgba(56, 189, 248, 0.13), transparent 55%),
+        radial-gradient(580px circle at 88% 22%, rgba(45, 212, 191, 0.11), transparent 55%),
+        radial-gradient(520px circle at 50% 95%, rgba(30, 64, 175, 0.14), transparent 60%);
+    }
+
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 100%);
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 24px 18px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .page-wrap {
+        max-width: 960px;
+        padding: 36px 32px;
+      }
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .qr-trigger {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .qr-trigger:hover {
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 820px) {
+      .main-grid {
+        grid-template-columns: 370px 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+    }
+
+    .profile-card {
+      background: linear-gradient(180deg, rgba(16, 23, 38, 0.85), rgba(11, 16, 28, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    .avatar-ring {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 18px;
+      padding: 5px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(226, 232, 240, 0.75), rgba(56, 189, 248, 0.55) 52%, rgba(45, 212, 191, 0.45));
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 0 32px rgba(56, 189, 248, 0.16);
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+
+    @media (min-width: 820px) {
+      .avatar-ring {
+        width: 154px;
+        height: 154px;
+        border-radius: 36px;
+      }
+    }
+
+    .avatar-ring::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 40px;
+      border: 1px solid rgba(226, 232, 240, 0.16);
+      pointer-events: none;
+    }
+
+    .avatar-ring:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(56, 189, 248, 0.45),
+        0 0 40px rgba(45, 212, 191, 0.22);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 29px;
+      padding: 4px;
+      background: #080d17;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #10192b, #17253d);
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--sky);
+    }
+
+    .name-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .profile-name {
+      font-size: 1.7rem;
+      font-weight: 850;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #ffffff 40%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bio-box {
+      margin: 14px auto 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.85rem;
+      color: var(--text-1);
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .bio-box strong {
+      color: var(--text-0);
+      font-weight: 700;
+    }
+
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .role-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-1);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .role-tag.highlight {
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .role-tag:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .links-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .group-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--text-2);
+      padding-left: 4px;
+    }
+
+    .link-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 17px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--text-0);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .link-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .link-card:hover::after {
+      left: 145%;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .link-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.26s ease, color 0.26s ease, border-color 0.26s ease;
+    }
+
+    .link-card:hover .link-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .link-body {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .link-title {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-0);
+    }
+
+    .link-username {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-2);
+      margin-top: 1px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      transition: color 0.22s ease;
+    }
+
+    .link-arrow {
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      transition: transform 0.24s ease, color 0.24s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(4px);
+    }
+
+    .socials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 820px) {
+      .socials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .socials-grid .span-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .card-portfolio {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(45, 212, 191, 0.12));
+      border-color: rgba(56, 189, 248, 0.34);
+      animation-delay: 0.1s;
+    }
+    .card-portfolio .link-icon { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .card-portfolio:hover {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(45, 212, 191, 0.2));
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.22);
+    }
+    .card-portfolio:hover .link-arrow { color: #38bdf8; }
+
+    .card-whatsapp { animation-delay: 0.15s; }
+    .card-whatsapp .link-icon { background: rgba(37, 211, 102, 0.13); color: #25D366; }
+    .card-whatsapp:hover {
+      border-color: #25D366;
+      background: rgba(37, 211, 102, 0.11);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.2);
+    }
+    .card-whatsapp:hover .link-icon { background: #25D366; color: #052e16; border-color: #25D366; }
+    .card-whatsapp:hover .link-arrow { color: #25D366; }
+
+    .card-linkedin { animation-delay: 0.2s; }
+    .card-linkedin .link-icon { background: rgba(10, 102, 194, 0.18); color: #38bdf8; }
+    .card-linkedin:hover {
+      border-color: #0A66C2;
+      background: rgba(10, 102, 194, 0.15);
+      box-shadow: 0 12px 28px rgba(10, 102, 194, 0.26);
+    }
+    .card-linkedin:hover .link-icon { background: #0A66C2; color: #ffffff; border-color: #38bdf8; }
+    .card-linkedin:hover .link-arrow,
+    .card-linkedin:hover .link-username { color: #7dd3fc; }
+
+    .card-github { animation-delay: 0.25s; }
+    .card-github .link-icon { background: rgba(248, 250, 252, 0.1); color: #f8fafc; }
+    .card-github:hover {
+      border-color: rgba(248, 250, 252, 0.65);
+      background: rgba(248, 250, 252, 0.09);
+      box-shadow: 0 12px 28px rgba(248, 250, 252, 0.12);
+    }
+    .card-github:hover .link-icon { background: #f8fafc; color: #070a12; border-color: #ffffff; }
+    .card-github:hover .link-arrow,
+    .card-github:hover .link-username { color: #f8fafc; }
+
+    .card-facebook { animation-delay: 0.3s; }
+    .card-facebook .link-icon { background: rgba(24, 119, 242, 0.16); color: #60a5fa; }
+    .card-facebook:hover {
+      border-color: #1877F2;
+      background: rgba(24, 119, 242, 0.14);
+      box-shadow: 0 12px 28px rgba(24, 119, 242, 0.26);
+    }
+    .card-facebook:hover .link-icon { background: #1877F2; color: #ffffff; border-color: #60a5fa; }
+    .card-facebook:hover .link-arrow,
+    .card-facebook:hover .link-username { color: #93c5fd; }
+
+    .card-instagram { animation-delay: 0.35s; }
+    .card-instagram .link-icon { background: rgba(228, 64, 95, 0.15); color: #fb7185; }
+    .card-instagram:hover {
+      border-color: #E4405F;
+      background: linear-gradient(135deg, rgba(228, 64, 95, 0.16), rgba(247, 119, 55, 0.12));
+      box-shadow: 0 12px 28px rgba(228, 64, 95, 0.24);
+    }
+    .card-instagram:hover .link-icon {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .card-instagram:hover .link-arrow,
+    .card-instagram:hover .link-username { color: #fda4af; }
+
+    .footer {
+      padding-top: 8px;
+      text-align: center;
+      animation: fadeUp 0.55s ease 0.38s both;
+    }
+
+    .footer-line {
+      font-size: 0.72rem;
+      color: #64748b;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .footer-line span {
+      color: var(--sky);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 6, 12, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #0d1320;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .qr-frame {
+      width: 196px;
+      height: 196px;
+      margin: 16px auto;
+      padding: 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .modal-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body class="flex flex-col items-center p-6 min-h-screen">
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="dot-grid" aria-hidden="true"></div>
 
-    <div class="mt-12 mb-8 text-center">
-        <div class="w-28 h-28 bg-gradient-to-tr from-[#00f2ff] to-[#7000ff] rounded-full mx-auto p-1 shadow-[0_0_25px_rgba(0,242,255,0.4)]">
-            <img src="your-photo.jpg" alt="Omar Tarshan" class="w-full h-full rounded-full object-cover bg-black" onerror="this.src='images/portfolio-image.webp'">
+  <main class="page-wrap">
+    <div class="top-bar">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Available for Projects
+      </div>
+      <button type="button" class="qr-trigger" id="btnOpenQr" aria-label="Show QR Code">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h3v1h-3z"/></svg>
+        <span>QR Code</span>
+      </button>
+    </div>
+
+    <div class="main-grid">
+      <section class="profile-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img
+              id="profileAvatar"
+              src="images/portfolio-image.webp"
+              alt="Eng. Omar Tarshan"
+            />
+            <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">OT</div>
+          </div>
         </div>
-        <h1 class="text-2xl font-black mt-4 tracking-tight uppercase">Omar Tarshan</h1>
-        <p class="text-[#00f2ff] text-sm font-medium mt-1">Front-End developer , Presentation Designer , Photo Editor & Visual Artist</p>
+
+        <div class="name-row">
+          <h1 class="profile-name">Omar Tarshan</h1>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-label="Verified">
+            <circle cx="12" cy="12" r="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M8.5 12.2l2.3 2.3 4.8-5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <p class="bio-box">
+          <strong>Software Engineer &amp; Programming Instructor</strong> — building modern web experiences, teaching clean code, and designing standout presentations &amp; visuals.
+        </p>
+
+        <div class="role-tags">
+          <span class="role-tag highlight">Software Engineer</span>
+          <span class="role-tag highlight">Programming Instructor</span>
+          <span class="role-tag">Front-End Developer</span>
+          <span class="role-tag">Presentation Designer</span>
+          <span class="role-tag">Photo Editor</span>
+          <span class="role-tag">Visual Artist</span>
+        </div>
+      </section>
+
+      <div class="links-column">
+        <div class="group-label">Portfolio</div>
+        <a href="https://omartarshan.github.io/Portfolio/" target="_blank" rel="noopener noreferrer" class="link-card card-portfolio">
+          <div class="link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="link-body">
+            <span class="link-title" style="font-size:1.05rem;">Explore My Portfolio</span>
+          </div>
+          <span class="link-arrow">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+
+        <div class="group-label" style="margin-top:4px;">Socials &amp; Contact</div>
+        <nav class="socials-grid" aria-label="Social Links">
+          <a href="https://wa.me/201097463663" target="_blank" rel="noopener noreferrer" class="link-card card-whatsapp span-full">
+            <div class="link-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="link-body">
+              <span class="link-title">Direct WhatsApp Contact</span>
+            </div>
+            <span class="link-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+
+          <a href="https://linkedin.com/in/omartarshan" target="_blank" rel="noopener noreferrer" class="link-card card-linkedin">
+            <div class="link-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="link-body">
+              <span class="link-title">LinkedIn</span>
+              <span class="link-username">@omartarshan</span>
+            </div>
+            <span class="link-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+
+          <a href="https://github.com/OmarTarshan" target="_blank" rel="noopener noreferrer" class="link-card card-github">
+            <div class="link-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            <div class="link-body">
+              <span class="link-title">GitHub</span>
+              <span class="link-username">@OmarTarshan</span>
+            </div>
+            <span class="link-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+
+          <a href="https://facebook.com/OmarTarshan7" target="_blank" rel="noopener noreferrer" class="link-card card-facebook">
+            <div class="link-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </div>
+            <div class="link-body">
+              <span class="link-title">Facebook</span>
+              <span class="link-username">@OmarTarshan7</span>
+            </div>
+            <span class="link-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+
+          <a href="https://instagram.com/omar_tarshan" target="_blank" rel="noopener noreferrer" class="link-card card-instagram">
+            <div class="link-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="link-body">
+              <span class="link-title">Instagram</span>
+              <span class="link-username">@omar_tarshan</span>
+            </div>
+            <span class="link-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </a>
+        </nav>
+      </div>
     </div>
 
-    <div class="w-full max-w-sm space-y-4">
-
-        <a href="https://wa.me/201097463663" target="_blank" rel="noopener noreferrer" class="link-card w-full p-4 rounded-2xl flex items-center gap-4">
-            <div class="w-10 h-10 bg-[#25D366]/10 rounded-full flex items-center justify-center">
-                <i class="fab fa-whatsapp text-[#25D366]"></i>
-            </div>
-            <span class="flex-1 font-semibold text-sm">Direct WhatsApp Contact</span>
-        </a>
-
-         <a href="https://linkedin.com/in/omartarshan" target="_blank" rel="noopener noreferrer" class="link-card w-full p-4 rounded-2xl flex items-center gap-4">
-            <div class="w-10 h-10 bg-[#0077b5]/10 rounded-full flex items-center justify-center">
-                <i class="fab fa-linkedin-in text-[#0077b5]"></i>
-            </div>
-            <span class="flex-1 font-semibold text-sm">LinkedIn Profile</span>
-        </a>
-
-        <a href="https://facebook.com/OmarTarshan7" target="_blank" rel="noopener noreferrer" class="link-card w-full p-4 rounded-2xl flex items-center gap-4">
-            <div class="w-10 h-10 bg-[#1877F2]/10 rounded-full flex items-center justify-center">
-                <i class="fab fa-facebook-f text-[#1877F2]"></i>
-            </div>
-            <span class="flex-1 font-semibold text-sm">Follow on Facebook</span>
-        </a>
-
-        <a href="https://instagram.com/omar_tarshan" target="_blank" rel="noopener noreferrer" class="link-card w-full p-4 rounded-2xl flex items-center gap-4">
-            <div class="w-10 h-10 bg-[#E4405F]/10 rounded-full flex items-center justify-center">
-                <i class="fab fa-instagram text-[#E4405F]"></i>
-            </div>
-            <span class="flex-1 font-semibold text-sm">Follow on Instagram</span>
-        </a>
-
-    </div>
-
-    <footer class="mt-auto py-10">
-        <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] font-bold"> Eng/ Omar Tarshan &copy; 2026</p>
+    <footer class="footer">
+      <p class="footer-line">Developed by <span>Eng/ Omar Tarshan</span> &copy; 2026</p>
     </footer>
+  </main>
 
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-box">
+      <h2 id="qrTitle" style="font-size:1.1rem;font-weight:800;">Scan to Connect</h2>
+      <p style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">omartarshan.github.io/Portfolio/links.html</p>
+      <div class="qr-frame" id="qrContainer"></div>
+      <button type="button" class="modal-btn" id="btnCloseQr">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const SHARE_URL = 'https://omartarshan.github.io/Portfolio/links.html';
+
+      const img = document.getElementById('profileAvatar');
+      const fallback = document.getElementById('avatarFallback');
+      let triedAlt = false;
+      img.addEventListener('error', () => {
+        if (!triedAlt) {
+          triedAlt = true;
+          img.src = 'images/portfolio-image.webp';
+        } else {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+        }
+      });
+
+      function makeQrSvg(text) {
+        const EXP = new Array(256), LOG = new Array(256);
+        for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+        for (let i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+        for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+        const gexp = (n) => EXP[((n % 255) + 255) % 255];
+        const mul = (a, b) => {
+          const out = new Array(a.length + b.length - 1).fill(0);
+          for (let i = 0; i < a.length; i++)
+            for (let j = 0; j < b.length; j++)
+              if (a[i] && b[j]) out[i + j] ^= gexp(LOG[a[i]] + LOG[b[j]]);
+          return out;
+        };
+        const mod = (a, b) => {
+          let r = a.slice();
+          while (r.length && r[0] === 0) r.shift();
+          if (r.length < b.length) return r;
+          const ratio = LOG[r[0]] - LOG[b[0]];
+          for (let i = 0; i < b.length; i++) r[i] ^= gexp(LOG[b[i]] + ratio);
+          return mod(r, b);
+        };
+
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const mc = 29, dcCount = 55, ecCount = 15;
+        const buf = [];
+        let bl = 0;
+        const put = (num, len) => {
+          for (let i = 0; i < len; i++) {
+            const idx = Math.floor(bl / 8);
+            if (buf.length <= idx) buf.push(0);
+            if ((num >>> (len - i - 1)) & 1) buf[idx] |= (0x80 >>> (bl % 8));
+            bl++;
+          }
+        };
+        put(4, 4);
+        put(bytes.length, 8);
+        bytes.forEach((b) => put(b, 8));
+        if (bl + 4 <= dcCount * 8) put(0, 4);
+        while (bl % 8 !== 0) put(0, 1);
+        while (buf.length < dcCount) { buf.push(0xEC); if (buf.length < dcCount) buf.push(0x11); }
+
+        let rsPoly = [1];
+        for (let i = 0; i < ecCount; i++) rsPoly = mul(rsPoly, [1, gexp(i)]);
+        const rem = mod(buf.concat(new Array(ecCount).fill(0)), rsPoly);
+        const ec = new Array(ecCount).fill(0);
+        for (let i = 0; i < rem.length; i++) ec[ecCount - rem.length + i] = rem[i];
+        const data = buf.concat(ec);
+
+        const m = Array.from({ length: mc }, () => new Array(mc).fill(null));
+        const finder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++)
+            for (let c = -1; c <= 7; c++) {
+              if (r0 + r < 0 || r0 + r >= mc || c0 + c < 0 || c0 + c >= mc) continue;
+              m[r0 + r][c0 + c] = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+            }
+        };
+        finder(0, 0); finder(mc - 7, 0); finder(0, mc - 7);
+        for (let r = -2; r <= 2; r++)
+          for (let c = -2; c <= 2; c++)
+            m[22 + r][22 + c] = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
+        for (let i = 8; i < mc - 8; i++) {
+          if (m[i][6] === null) m[i][6] = i % 2 === 0;
+          if (m[6][i] === null) m[6][i] = i % 2 === 0;
+        }
+        const fmt = 0x77C4;
+        for (let i = 0; i < 15; i++) {
+          const bit = ((fmt >> i) & 1) === 1;
+          m[i < 6 ? i : i < 8 ? i + 1 : mc - 15 + i][8] = bit;
+          m[8][i < 8 ? mc - i - 1 : i < 9 ? 15 - i : 15 - i - 1] = bit;
+        }
+        m[mc - 8][8] = true;
+
+        let inc = -1, row = mc - 1, bi = 7, by = 0;
+        for (let col = mc - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          while (true) {
+            for (let c = 0; c < 2; c++) {
+              if (m[row][col - c] === null) {
+                let d = by < data.length ? (((data[by] >>> bi) & 1) === 1) : false;
+                if ((row + col - c) % 2 === 0) d = !d;
+                m[row][col - c] = d;
+                if (--bi < 0) { by++; bi = 7; }
+              }
+            }
+            row += inc;
+            if (row < 0 || row >= mc) { row -= inc; inc = -inc; break; }
+          }
+        }
+
+        const q = 2, s = mc + q * 2;
+        let path = '';
+        for (let r = 0; r < mc; r++)
+          for (let c = 0; c < mc; c++)
+            if (m[r][c]) path += `M${c + q},${r + q}h1v1h-1z`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#fff"/><path d="${path}" fill="#070a12"/></svg>`;
+      }
+
+      const qrModal = document.getElementById('qrModal');
+      let qrBuilt = false;
+      document.getElementById('btnOpenQr').addEventListener('click', () => {
+        if (!qrBuilt) {
+          document.getElementById('qrContainer').innerHTML = makeQrSvg(SHARE_URL);
+          qrBuilt = true;
+        }
+        qrModal.classList.add('open');
+      });
+      document.getElementById('btnCloseQr').addEventListener('click', () => qrModal.classList.remove('open'));
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) qrModal.classList.remove('open');
+      });
+    })();
+  </script>
 </body>
 </html>
