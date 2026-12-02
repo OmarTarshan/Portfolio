@@ -6,14 +6,12 @@
   <meta name="keywords" content="Software Engineer, Programming Instructor, Web Developer, Visual Creator, Omar Tarshan, Eng/ Omar Tarshan, Mafioso APK, IT-Tracks, Presentations, Portfolio" />
   <meta name="description" content="Official portfolio of Eng. Omar Tarshan — Software Engineer, Programming Instructor, Web Developer & Visual Creator blending clean code with modern design." />
 
-  <!-- Open Graph / Social SEO Meta Tags -->
   <meta property="og:title" content="Eng. Omar Tarshan | Software Engineer & Programming Instructor" />
   <meta property="og:description" content="Official portfolio of Eng. Omar Tarshan — Software Engineer, Programming Instructor, Web Developer & Visual Creator." />
   <meta property="og:image" content="https://omartarshan.github.io/Portfolio/images/my-logo-2.webp" />
   <meta property="og:url" content="https://omartarshan.github.io/Portfolio/" />
   <meta property="og:type" content="website" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eng. Omar Tarshan | Portfolio" />
   <meta name="twitter:description" content="Software Engineer, Programming Instructor & Visual Creator." />
@@ -21,15 +19,12 @@
 
   <title>Eng. Omar Tarshan | Software Engineer &amp; Programming Instructor</title>
 
-  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -55,9 +50,7 @@
   </script>
 
   <style>
-    /* =========================================================
-       DESIGN TOKENS & TYPOGRAPHY
-       ========================================================= */
+
     :root {
       --ink: #111111;
       --paper: #FFFFFF;
@@ -86,16 +79,13 @@
       overflow-x: hidden;
     }
 
-    /* Subtle Hero Dot-Grid Pattern */
     .hero-dot-grid {
       background-color: #FFFFFF;
       background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1.25px, transparent 1.25px);
       background-size: 24px 24px;
     }
 
-    /* =========================================================
-       CLEAN EDITORIAL HERO NAME STYLE
-       ========================================================= */
+
     .hero-name-clean {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 800;
@@ -130,7 +120,6 @@
       background-color: #BFDBFE;
     }
 
-    /* Floating subtle animation for badges */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(-1.5deg); }
@@ -140,9 +129,6 @@
       animation: floatSlow 3.6s ease-in-out infinite;
     }
 
-    /* =========================================================
-       SCROLL REVEAL (PLACED BEFORE HOVER RULES SO HOVER WINS!)
-       ========================================================= */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -166,9 +152,7 @@
       transform: translateY(0);
     }
 
-    /* =========================================================
-       NEO-BRUTALIST CARDS & UNIFIED LIFT + SHADOW HOVER EFFECT
-       ========================================================= */
+
     .neo-card {
       background-color: #FFFFFF;
       border: 2px solid var(--ink);
@@ -179,7 +163,6 @@
                   opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Unified Lift + Shadow Hover (High specificity so it works on .reveal.visible too) */
     .neo-card-hover:hover,
     .reveal.visible.neo-card-hover:hover {
       transform: translate(-5px, -7px);
@@ -192,7 +175,6 @@
       box-shadow: 2px 2px 0px var(--ink);
     }
 
-    /* Smooth zoom for media/illustrations inside any hovered card */
     .card-media-zoom {
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -201,7 +183,6 @@
       transform: scale(1.05);
     }
 
-    /* Mini stat boxes lift effect */
     .neo-mini-card {
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -212,7 +193,6 @@
       box-shadow: 4px 4px 0px var(--ink);
     }
 
-    /* Featured Mafioso APK Card with Unified Lift + Shadow Effect */
     .neo-card-mafioso {
       background-color: #111111;
       color: #FFFFFF;
@@ -254,7 +234,6 @@
       box-shadow: 1px 1px 0px var(--ink);
     }
 
-    /* Blue Editorial Highlight Span */
     .highlight-blue {
       background-color: var(--cobalt);
       color: #FFFFFF;
@@ -272,7 +251,6 @@
       box-shadow: 6px 6px 0px var(--ink);
     }
 
-    /* Navigation Active Link */
     .nav-item {
       position: relative;
       padding: 0.45rem 0.9rem;
@@ -295,7 +273,6 @@
       box-shadow: 3px 3px 0px var(--ink);
     }
 
-    /* Project Filter Pill */
     .filter-pill {
       padding: 0.55rem 1.25rem;
       border-radius: 9999px;
@@ -319,7 +296,6 @@
       box-shadow: 4px 4px 0px var(--cobalt);
     }
 
-    /* About Portrait Frame with Subtle Tilt */
     .portrait-circle {
       border: 3px solid var(--ink);
       box-shadow: 8px 8px 0px var(--ink);
@@ -332,7 +308,6 @@
       box-shadow: 14px 14px 0px var(--cobalt);
     }
 
-    /* About Feature Square Bullet */
     .feature-badge {
       width: 24px;
       height: 24px;
@@ -348,7 +323,6 @@
       transform: scale(1.15) rotate(-6deg);
     }
 
-    /* Modal Pop-In */
     @keyframes modalPop {
       0% { opacity: 0; transform: scale(0.92) translateY(14px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -362,7 +336,6 @@
       display: none;
     }
 
-    /* Toast Notification */
     #toast-notification {
       transform: translateY(120%);
       opacity: 0;
@@ -377,12 +350,8 @@
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
 
-  <!-- Top Viewport Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- =========================================================
-       1. STICKY FLOATING NAVIGATION BAR
-       ========================================================= -->
   <header class="sticky top-0 z-50 px-4 sm:px-6 pt-3 pb-2 bg-white/85 backdrop-blur-md">
     <nav class="max-w-7xl mx-auto bg-white border-2 border-ink rounded-2xl shadow-[5px_5px_0px_#111111] px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
       <!-- Brand / Logo -->
@@ -404,7 +373,6 @@
         </div>
       </a>
 
-      <!-- Center Desktop Navigation Links -->
       <div class="hidden lg:flex items-center gap-2">
         <a href="#about" data-section="about" class="nav-item text-sm text-ink">About</a>
         <a href="#services" data-section="services" class="nav-item text-sm text-ink">Services</a>
@@ -413,7 +381,6 @@
         <a href="#contact" data-section="contact" class="nav-item text-sm text-ink">Contact</a>
       </div>
 
-      <!-- Right Actions: CTA + Hamburger -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <a
           href="#contact"
@@ -423,7 +390,6 @@
           <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
         </a>
 
-        <!-- Mobile Menu Toggle -->
         <button
           id="mobile-menu-btn"
           type="button"
@@ -438,7 +404,6 @@
       </div>
     </nav>
 
-    <!-- Mobile Slide-Down Drawer -->
     <div id="mobile-drawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2.5 bg-white border-2 border-ink rounded-2xl shadow-[6px_6px_0px_#111111] p-4">
       <div class="flex flex-col gap-2">
         <a href="#about" onclick="closeMobileMenu()" class="nav-item text-sm text-ink">About</a>
@@ -453,15 +418,11 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       2. HERO SECTION (CLEAN BOLD NAME + EDITORIAL STYLE)
-       ========================================================= -->
+
   <section id="hero" class="hero-dot-grid pt-12 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 border-b-2 border-ink">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-      <!-- Text Column -->
       <div class="lg:col-span-7 reveal visible">
-        <!-- Availability Pill -->
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pastelGreen border-2 border-ink shadow-[3px_3px_0px_#111111] mb-6">
           <span class="relative flex h-2.5 w-2.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldBrand opacity-75"></span>
@@ -470,7 +431,6 @@
           <span class="text-xs sm:text-sm font-bold text-ink">Available for Freelance &amp; Projects</span>
         </div>
 
-        <!-- Clean Bold Name Display -->
         <div class="mb-5">
           <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-slate-500 mb-2">
             Eng. • Software Engineer &amp; Programming Instructor
@@ -480,18 +440,15 @@
           </h1>
         </div>
 
-        <!-- Secondary Headline -->
         <h2 class="text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold text-ink leading-[1.3] tracking-tight mb-5">
           <span>Building Clean Code &amp;</span>
           <span class="highlight-blue mt-1.5">Visual Experiences</span>
         </h2>
 
-        <!-- Subtitle -->
         <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mb-8">
           Software Engineer, Programming Instructor, Web Developer &amp; Visual Creator — blending clean engineering logic with modern design, interactive apps, and standout presentations.
         </p>
 
-        <!-- Primary & Secondary Actions -->
         <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
           <a href="#projects" class="neo-btn bg-cobalt text-white px-6 sm:px-7 py-3.5 text-sm sm:text-base">
             <span>Explore Projects</span>
@@ -515,10 +472,8 @@
         </div>
       </div>
 
-      <!-- Visual Column: Neo-Brutalist Developer & Instructor Profile Card -->
       <div class="lg:col-span-5 reveal visible">
         <div class="neo-card neo-card-hover overflow-hidden">
-          <!-- Card Window Top Bar -->
           <div class="bg-pastelBlue border-b-2 border-ink px-5 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-coralBrand border border-ink"></span>
@@ -530,7 +485,6 @@
             </span>
           </div>
 
-          <!-- Profile Card Content -->
           <div class="p-6 sm:p-7 bg-white">
             <div class="flex flex-col sm:flex-row items-center gap-5 mb-6">
               <div class="w-24 h-24 rounded-full border-2 border-ink shadow-[4px_4px_0px_#111111] overflow-hidden bg-pastelBlue shrink-0 flex items-center justify-center">
@@ -557,7 +511,6 @@
               </div>
             </div>
 
-            <!-- Role Tags -->
             <div class="flex flex-wrap gap-2 mb-6">
               <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelBlue border-2 border-ink text-ink">Software Engineer</span>
               <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelPurple border-2 border-ink text-ink">Programming Instructor</span>
@@ -566,7 +519,6 @@
               <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelAmber border-2 border-ink text-ink">Presentations</span>
             </div>
 
-            <!-- Quick Stats Strip -->
             <div class="grid grid-cols-3 gap-2.5 pt-5 border-t-2 border-slate-100">
               <div class="neo-mini-card p-3 rounded-xl bg-softBg border-2 border-ink text-center">
                 <span class="block text-base sm:text-lg font-extrabold text-cobalt">4K</span>
@@ -588,13 +540,9 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       3. ABOUT SECTION ("Who's behind the work?")
-       ========================================================= -->
   <section id="about" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-      <!-- Left: Circular Portrait Frame -->
       <div class="lg:col-span-5 flex justify-center reveal">
         <div class="relative">
           <div class="animate-float absolute -top-3 -right-3 z-20 px-3.5 py-1.5 rounded-xl bg-amberBrand text-ink border-2 border-ink shadow-[3px_3px_0px_#111111] text-xs font-extrabold">
@@ -621,7 +569,6 @@
         </div>
       </div>
 
-      <!-- Right: Editorial Bio & 4 Structured Feature Points -->
       <div class="lg:col-span-7 reveal">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight mb-5">
           <span>Who's behind</span>
@@ -678,9 +625,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       4. SERVICES SECTION (4 Custom SVG Illustrated Cards)
-       ========================================================= -->
+
   <section id="services" class="py-20 sm:py-24 px-4 sm:px-6 bg-softBg border-y-2 border-ink">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-2xl mb-12 sm:mb-14 reveal">
@@ -696,7 +641,6 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-7">
 
-        <!-- Service 1: Web Development -->
         <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
           <div class="h-48 bg-pastelBlue border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
             <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -721,7 +665,6 @@
           </div>
         </article>
 
-        <!-- Service 2: Presentation Design -->
         <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
           <div class="h-48 bg-pastelAmber border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
             <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -745,7 +688,6 @@
           </div>
         </article>
 
-        <!-- Service 3: AI Visual Solutions -->
         <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
           <div class="h-48 bg-pastelPurple border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
             <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -772,7 +714,6 @@
           </div>
         </article>
 
-        <!-- Service 4: Programming Instruction -->
         <article class="neo-card neo-card-hover overflow-hidden flex flex-col reveal">
           <div class="h-48 bg-pastelGreen border-b-2 border-ink p-4 flex items-center justify-center overflow-hidden">
             <svg viewBox="0 0 260 160" class="card-media-zoom w-full h-full max-w-[230px]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -798,9 +739,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       5. FEATURED APK DOWNLOAD SPOTLIGHT: MAFIOSO GAME
-       ========================================================= -->
+
   <section id="mafioso-apk" class="py-16 sm:py-20 px-4 sm:px-6 bg-white">
     <div class="max-w-7xl mx-auto reveal">
       <div class="neo-card-mafioso p-7 sm:p-10 lg:p-12 relative overflow-hidden">
@@ -883,13 +822,10 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       6. PROJECTS SHOWCASE (ALL CARDS WITH UNIFIED LIFT EFFECT)
-       ========================================================= -->
+
   <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
     <div class="max-w-7xl mx-auto">
 
-      <!-- Header + Interactive Filter Pills -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
         <div>
           <span class="inline-block px-3.5 py-1 rounded-lg bg-pastelBlue border-2 border-ink shadow-[3px_3px_0px_#111111] text-xs font-extrabold uppercase tracking-wider mb-4">Selected Work</span>
@@ -907,20 +843,16 @@
         </div>
       </div>
 
-      <!-- PROJECTS GRID -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
 
-        <!-- PROJECT 1: IT-Tracks (NEW!) -->
         <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="web">
           <div class="aspect-[16/10] bg-pastelAmber border-b-2 border-ink relative overflow-hidden">
-            <!-- SWAP SCREENSHOT: images/project-it-tracks.webp -->
             <img
               src="images/project-it-tracks.webp"
               alt="IT-Tracks Programming Guide"
               class="w-full h-full object-cover card-media-zoom"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <!-- Crisp SVG Fallback Mockup -->
             <div class="hidden w-full h-full p-4 flex items-center justify-center bg-pastelAmber">
               <svg viewBox="0 0 320 200" class="card-media-zoom w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="24" y="18" width="276" height="166" rx="14" fill="#111111"/>
@@ -966,7 +898,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 2: Mafioso Android Game APK -->
         <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="games">
           <div class="aspect-[16/10] bg-ink border-b-2 border-ink relative overflow-hidden">
             <img
@@ -1013,7 +944,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 3: Focus Web App -->
         <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="web">
           <div class="aspect-[16/10] bg-pastelBlue border-b-2 border-ink relative overflow-hidden">
             <img
@@ -1063,7 +993,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 4: IT 201 Academic Web Project -->
         <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="web">
           <div class="aspect-[16/10] bg-pastelGreen border-b-2 border-ink relative overflow-hidden">
             <img
@@ -1111,7 +1040,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 5: Snail-Transmitted Diseases (Presentation) -->
         <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="presentation">
           <div class="aspect-[16/10] bg-pastelAmber border-b-2 border-ink relative overflow-hidden">
             <img
@@ -1159,7 +1087,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 6: Vitamin A (Presentation) -->
         <article class="project-item neo-card neo-card-hover overflow-hidden flex flex-col reveal" data-category="presentation">
           <div class="aspect-[16/10] bg-pastelPurple border-b-2 border-ink relative overflow-hidden">
             <img
@@ -1207,7 +1134,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 7: GitHub / Upcoming Projects Slot -->
         <article class="project-item neo-card neo-card-hover border-dashed bg-softBg p-6 sm:p-7 flex flex-col justify-between hover:bg-pastelBlue/60 reveal" data-category="web">
           <div>
             <div class="card-media-zoom w-14 h-14 rounded-2xl bg-white border-2 border-ink shadow-[4px_4px_0px_#111111] flex items-center justify-center text-2xl text-ink mb-5">
@@ -1231,13 +1157,10 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       7. CONTACT CTA & FOOTER (WITH LOGO + QR CODE SHOWCASE)
-       ========================================================= -->
+
   <footer id="contact" class="bg-softBg border-t-2 border-ink pt-16 sm:pt-20 pb-10 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto">
 
-      <!-- Bold Contact CTA Card -->
       <div class="neo-card neo-card-hover bg-white p-7 sm:p-12 mb-14 text-center relative overflow-hidden reveal">
         <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-pastelBlue border-2 border-ink text-xs font-extrabold text-cobalt mb-5">
           <i class="fa-regular fa-paper-plane"></i>
@@ -1253,7 +1176,6 @@
           Have a website idea, a presentation that needs polish, or a programming training request? Reach out directly and let's make it happen.
         </p>
 
-        <!-- Direct Action Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-8">
           <a href="https://api.whatsapp.com/send?phone=201097463663" target="_blank" rel="noopener noreferrer" class="neo-btn bg-emeraldBrand text-white px-6 py-3.5 text-sm sm:text-base">
             <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -1271,7 +1193,6 @@
           </button>
         </div>
 
-        <!-- Social Media Neo-Brutalist Buttons -->
         <div class="flex items-center justify-center gap-3">
           <a href="https://linkedin.com/in/omartarshan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="neo-btn bg-white hover:bg-cobalt hover:text-white w-12 h-12 p-0 text-lg">
             <i class="fa-brands fa-linkedin-in"></i>
@@ -1288,10 +1209,8 @@
         </div>
       </div>
 
-      <!-- Footer Brand + QR Code Showcase -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 border-t-2 border-ink reveal">
 
-        <!-- Brand Column -->
         <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start">
           <div class="flex items-center gap-4 mb-4">
             <img
@@ -1318,7 +1237,6 @@
           </p>
         </div>
 
-        <!-- QR Code Card Column -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="neo-card neo-card-hover bg-white p-5 flex items-center gap-5 max-w-sm w-full">
             <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl border-2 border-ink bg-white p-2 shrink-0 flex items-center justify-center overflow-hidden">
@@ -1343,9 +1261,7 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       8. PROJECT QUICK-VIEW MODAL
-       ========================================================= -->
+
   <div id="project-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm" onclick="handleModalBackdrop(event)">
     <div id="modal-panel" class="neo-card bg-white max-w-xl w-full overflow-hidden shadow-[10px_10px_0px_#111111]">
       <div class="bg-pastelBlue border-b-2 border-ink px-6 py-4 flex items-center justify-between gap-4">
@@ -1378,9 +1294,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       9. TOAST NOTIFICATION & BACK-TO-TOP BUTTON
-       ========================================================= -->
+
   <div id="toast-notification" class="fixed bottom-6 start-6 z-[90] bg-ink text-white border-2 border-ink rounded-xl shadow-[5px_5px_0px_#2563EB] px-4 py-3 flex items-center gap-3 text-sm font-bold pointer-events-none">
     <span class="w-6 h-6 rounded-full bg-emeraldBrand text-ink flex items-center justify-center text-xs shrink-0">
       <i class="fa-solid fa-check"></i>
@@ -1398,9 +1312,7 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- =========================================================
-       JAVASCRIPT: MODAL, FILTER, SCROLL EFFECTS & CLIPBOARD
-       ========================================================= -->
+
   <script>
     const PROJECT_DETAILS = {
       ittracks: {
