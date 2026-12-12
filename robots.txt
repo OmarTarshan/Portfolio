@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omartarshan.github.io/sitemap.xml
