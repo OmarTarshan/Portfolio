@@ -1,13 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FFFFFF" />
-  <meta name="description" content="Eng. Omar Tarshan — Software Engineer, Programming Instructor, Front-End Developer, Presentation Designer, Photo Editor & Visual Artist." />
   <title>Omar Tarshan | Portfolio &amp; Links</title>
+  <meta name="description" content="Official links of Eng. Omar Tarshan (عمر طرشان) — Software Engineer, Programming Instructor, Front-End Developer, Presentation Designer, Photo Editor & Visual Artist." />
+  <meta name="author" content="Omar Tarshan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://omartarshan.github.io/Portfolio/links.html" />
 
-  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <meta property="og:site_name" content="Eng. Omar Tarshan" />
+  <meta property="og:title" content="Omar Tarshan | Portfolio & Links" />
+  <meta property="og:description" content="Official links of Eng. Omar Tarshan (عمر طرشان) — Software Engineer, Programming Instructor, Front-End Developer & Visual Artist." />
+  <meta property="og:image" content="https://omartarshan.github.io/Portfolio/images/my-logo.png" />
+  <meta property="og:url" content="https://omartarshan.github.io/Portfolio/links.html" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Omar Tarshan | Portfolio & Links" />
+  <meta name="twitter:description" content="Software Engineer, Programming Instructor, Front-End Developer & Visual Artist." />
+  <meta name="twitter:image" content="https://omartarshan.github.io/Portfolio/images/my-logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -78,9 +92,6 @@
       }
     }
 
-    /* =========================================================
-       ENTRANCE REVEAL (PLACED BEFORE HOVER SO HOVER ALWAYS WINS)
-       ========================================================= */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
@@ -93,9 +104,6 @@
       transform: translateY(0);
     }
 
-    /* =========================================================
-       TOP BAR
-       ========================================================= */
     .top-bar {
       width: 100%;
       display: flex;
@@ -171,9 +179,6 @@
       box-shadow: 1px 1px 0px var(--ink);
     }
 
-    /* =========================================================
-       MAIN GRID LAYOUT
-       ========================================================= */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -189,9 +194,6 @@
       }
     }
 
-    /* =========================================================
-       PROFILE CARD (UNIFIED PORTFOLIO LIFT + SHADOW EFFECT)
-       ========================================================= */
     .profile-card {
       background: var(--paper);
       border: 2px solid var(--ink);
@@ -315,9 +317,6 @@
       color: #FFFFFF;
     }
 
-    /* =========================================================
-       NEW STAMP NAME STYLE (MATCHING PORTFOLIO)
-       ========================================================= */
     .name-row {
       display: inline-flex;
       align-items: center;
@@ -405,9 +404,6 @@
       box-shadow: 4px 4px 0px var(--ink);
     }
 
-    /* =========================================================
-       LINKS COLUMN & UNIFIED LIFT + SHADOW LINK CARDS
-       ========================================================= */
     .links-column {
       display: flex;
       flex-direction: column;
@@ -448,7 +444,6 @@
                   opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* High-specificity hover so lift + shadow works cleanly after .reveal.visible */
     .link-card:hover,
     .reveal.visible.link-card:hover {
       transform: translate(-5px, -7px);
@@ -536,7 +531,6 @@
       }
     }
 
-    /* Featured Portfolio Card */
     .card-portfolio {
       padding: 18px 20px;
       background: var(--cobalt);
@@ -556,7 +550,6 @@
       box-shadow: 11px 11px 0px var(--ink);
     }
 
-    /* WhatsApp Card */
     .card-whatsapp .link-icon { background: var(--pastel-green); color: #059669; }
     .card-whatsapp:hover,
     .reveal.visible.card-whatsapp:hover {
@@ -565,7 +558,6 @@
     }
     .card-whatsapp:hover .link-icon { background: #10B981; color: #FFFFFF; }
 
-    /* LinkedIn Card */
     .card-linkedin .link-icon { background: var(--pastel-blue); color: #0A66C2; }
     .card-linkedin:hover,
     .reveal.visible.card-linkedin:hover {
@@ -575,7 +567,6 @@
     .card-linkedin:hover .link-icon { background: #0A66C2; color: #FFFFFF; }
     .card-linkedin:hover .link-username { color: #1D4ED8; }
 
-    /* GitHub Card */
     .card-github .link-icon { background: var(--soft-bg); color: var(--ink); }
     .card-github:hover,
     .reveal.visible.card-github:hover {
@@ -585,7 +576,6 @@
     .card-github:hover .link-icon { background: var(--ink); color: #FFFFFF; }
     .card-github:hover .link-username { color: var(--ink); }
 
-    /* Facebook Card */
     .card-facebook .link-icon { background: #DBEAFE; color: #1877F2; }
     .card-facebook:hover,
     .reveal.visible.card-facebook:hover {
@@ -595,7 +585,6 @@
     .card-facebook:hover .link-icon { background: #1877F2; color: #FFFFFF; }
     .card-facebook:hover .link-username { color: #1877F2; }
 
-    /* Instagram Card */
     .card-instagram .link-icon { background: var(--pastel-rose); color: #E4405F; }
     .card-instagram:hover,
     .reveal.visible.card-instagram:hover {
@@ -605,9 +594,6 @@
     .card-instagram:hover .link-icon { background: #F43F5E; color: #FFFFFF; }
     .card-instagram:hover .link-username { color: #E11D48; }
 
-    /* =========================================================
-       FOOTER
-       ========================================================= */
     .footer {
       padding-top: 10px;
       text-align: center;
@@ -637,9 +623,6 @@
       font-weight: 800;
     }
 
-    /* =========================================================
-       QR MODAL
-       ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -926,7 +909,6 @@
     </footer>
   </main>
 
-  <!-- QR Code Modal -->
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <div class="modal-box">
       <div class="modal-head">
@@ -947,7 +929,6 @@
       'use strict';
       const SHARE_URL = 'https://omartarshan.github.io/Portfolio/links.html';
 
-      // Staggered smooth entrance without locking hover transforms
       const revealItems = document.querySelectorAll('.reveal');
       revealItems.forEach((el, idx) => {
         el.style.transitionDelay = `${idx * 45}ms`;
@@ -955,7 +936,6 @@
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           revealItems.forEach((el) => el.classList.add('visible'));
-          // Clear transition-delay after entrance so hover is instant
           setTimeout(() => {
             revealItems.forEach((el) => { el.style.transitionDelay = ''; });
           }, 800);
