@@ -299,24 +299,8 @@ window.PROJECTS_DATA = [
     ctaLabel: 'Visit WinForms Hub'
   },
   {
-    id: 'revisions-hub',
-    num: '08',
-    title: 'Revisions Hub',
-    tagline: 'Unified University Course Revision Portal',
-    badge: 'EdTech · React & Vite',
-    accent: 'emerald',
-    coverType: 'revisions',
-    summary:
-      'Unified study hub bringing together all 4 university course revision platforms (Electronics, Windows Forms, Database, Web) with instant topic search, quick jumps, and Light/Dark themes.',
-    tech: ['React', 'TypeScript', 'Vite', 'Neo-Brutalist UI'],
-    interaction: 'link',
-    liveUrl: 'https://omartarshan.github.io/Revisions/',
-    repoUrl: 'https://github.com/OmarTarshan/Revisions',
-    ctaLabel: 'Open Revisions Hub'
-  },
-  {
     id: 'web-revision',
-    num: '09',
+    num: '08',
     title: 'Web Revision (IT 201)',
     tagline: 'Interactive HTML, CSS & ASP.NET Platform',
     badge: 'EdTech · Live Compiler',
@@ -329,5 +313,21 @@ window.PROJECTS_DATA = [
     liveUrl: 'https://omartarshan.github.io/Web/',
     repoUrl: 'https://github.com/OmarTarshan/Web',
     ctaLabel: 'Open Web Revision'
+  },
+  {
+    id: 'revisions-hub',
+    num: '09',
+    title: 'Revisions Hub',
+    tagline: 'Unified University Course Revision Portal',
+    badge: 'EdTech · React & Vite',
+    accent: 'emerald',
+    coverType: 'revisions',
+    summary:
+      'Unified study hub bringing together all 4 university course revision platforms (Electronics, Windows Forms, Database, Web) with instant topic search, quick jumps, and Light/Dark themes.',
+    tech: ['React', 'TypeScript', 'Vite', 'Neo-Brutalist UI'],
+    interaction: 'link',
+    liveUrl: 'https://omartarshan.github.io/Revisions/',
+    repoUrl: 'https://github.com/OmarTarshan/Revisions',
+    ctaLabel: 'Open Revisions Hub'
   }
 ];
