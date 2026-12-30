@@ -752,19 +752,11 @@
 
     let actionsHtml = '';
     if (activeProject.id === 'thamra') {
-      if (directApkUrl) {
-        actionsHtml = `
-          <button type="button" class="neo-btn neo-btn-emerald" id="modal-direct-apk-btn">
-            <i class="fa-solid fa-download"></i>
-            <span>${copy.apkCta}</span>
-          </button>
-          <a href="${activeProject.repoUrl}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark neo-btn-sm">
-            <i class="fa-brands fa-github"></i>
-            <span>${copy.repoCta}</span>
-          </a>`;
-      } else {
-        actionsHtml = `<span class="modal-status-badge"><i class="fa-brands fa-github"></i><span>${copy.comingSoonBadge}</span></span>`;
-      }
+      actionsHtml = `
+        <button type="button" class="neo-btn neo-btn-emerald" id="modal-direct-apk-btn">
+          <i class="fa-solid fa-download"></i>
+          <span>${copy.apkCta}</span>
+        </button>`;
     } else if (activeProject.id === 'mafioso') {
       actionsHtml = `
         <button type="button" class="neo-btn neo-btn-emerald" id="modal-direct-apk-btn">

@@ -24,7 +24,7 @@ window.PROJECTS_DATA = [
     num: '01',
     title: 'Thamra · ثمرة',
     tagline: 'Smart Arabic Productivity App',
-    badge: 'Flutter Native · Android',
+    badge: 'Flutter Native · Android APK',
     accent: 'emerald',
     coverType: 'thamra',
     summary:
@@ -33,8 +33,7 @@ window.PROJECTS_DATA = [
     interaction: 'modal',
     screenshots: [], // Optional: add screenshot paths later
     githubRepo: 'OmarTarshan/Thamra',
-    repoUrl: 'https://github.com/OmarTarshan/Thamra',
-    fallbackApkUrl: '',
+    fallbackApkUrl: 'https://github.com/OmarTarshan/Thamra/releases/latest/download/Thamra.apk',
     modal: {
       defaultLang: 'ar',
       headerMeta: 'FLUTTER NATIVE · ANDROID · RTL',
@@ -82,9 +81,7 @@ window.PROJECTS_DATA = [
           }
         ],
         stackTitle: 'التقنيات والمعمارية',
-        comingSoonBadge: 'قريبًا على GitHub',
-        repoCta: 'GitHub',
-        apkCta: 'تحميل Thamra APK',
+        apkCta: 'تحميل أحدث إصدار (APK)',
         closeCta: 'إغلاق'
       },
       en: {
@@ -125,9 +122,7 @@ window.PROJECTS_DATA = [
           }
         ],
         stackTitle: 'Tech & Architecture',
-        comingSoonBadge: 'Coming Soon on GitHub',
-        repoCta: 'GitHub',
-        apkCta: 'Download Thamra APK',
+        apkCta: 'Download Latest APK',
         closeCta: 'Close'
       }
     }
