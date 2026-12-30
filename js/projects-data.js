@@ -297,5 +297,37 @@ window.PROJECTS_DATA = [
     interaction: 'link',
     liveUrl: 'https://omartarshan.github.io/Windows-Form/',
     ctaLabel: 'Visit WinForms Hub'
+  },
+  {
+    id: 'revisions-hub',
+    num: '08',
+    title: 'Revisions Hub',
+    tagline: 'Unified University Course Revision Portal',
+    badge: 'EdTech · React & Vite',
+    accent: 'emerald',
+    coverType: 'revisions',
+    summary:
+      'Unified study hub bringing together all 4 university course revision platforms (Electronics, Windows Forms, Database, Web) with instant topic search, quick jumps, and Light/Dark themes.',
+    tech: ['React', 'TypeScript', 'Vite', 'Neo-Brutalist UI'],
+    interaction: 'link',
+    liveUrl: 'https://omartarshan.github.io/Revisions/',
+    repoUrl: 'https://github.com/OmarTarshan/Revisions',
+    ctaLabel: 'Open Revisions Hub'
+  },
+  {
+    id: 'web-revision',
+    num: '09',
+    title: 'Web Revision (IT 201)',
+    tagline: 'Interactive HTML, CSS & ASP.NET Platform',
+    badge: 'EdTech · Live Compiler',
+    accent: 'cobalt',
+    coverType: 'web',
+    summary:
+      'Interactive revision platform for HTML, CSS, and ASP.NET featuring a live HTML+CSS compiler with smart DOM & computed-style validation, inline ASP.NET video lectures & PDFs, 3D flashcards, and exams.',
+    tech: ['React', 'TypeScript', 'HTML5 & CSS3', 'ASP.NET', 'PDF.js'],
+    interaction: 'link',
+    liveUrl: 'https://omartarshan.github.io/Web/',
+    repoUrl: 'https://github.com/OmarTarshan/Web',
+    ctaLabel: 'Open Web Revision'
   }
 ];

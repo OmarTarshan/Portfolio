@@ -469,6 +469,41 @@
             <text x="166" y="156" text-anchor="middle" fill="#111111" font-family="Cairo, sans-serif" font-weight="800" font-size="15">مراجعة قواعد البيانات · DDL &amp; DML</text>
           </svg>`;
 
+      case 'revisions':
+        return `
+          <svg viewBox="0 0 340 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="24" y="18" width="296" height="176" rx="16" fill="#111111"/>
+            <rect x="18" y="12" width="296" height="176" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+            <rect x="18" y="12" width="296" height="34" rx="14" fill="#059669" stroke="#111111" stroke-width="2.5"/>
+            <text x="166" y="34" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5">REVISIONS HUB · 4 COURSES</text>
+            <rect x="34" y="58" width="124" height="52" rx="10" fill="#EFF6FF" stroke="#111111" stroke-width="2"/>
+            <text x="96" y="88" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">ELECTRONICS</text>
+            <rect x="174" y="58" width="124" height="52" rx="10" fill="#F3E8FF" stroke="#111111" stroke-width="2"/>
+            <text x="236" y="88" text-anchor="middle" fill="#7C3AED" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">WINFORMS</text>
+            <rect x="34" y="120" width="124" height="52" rx="10" fill="#ECFDF5" stroke="#111111" stroke-width="2"/>
+            <text x="96" y="150" text-anchor="middle" fill="#059669" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">DATABASE</text>
+            <rect x="174" y="120" width="124" height="52" rx="10" fill="#FFFBEB" stroke="#111111" stroke-width="2"/>
+            <text x="236" y="150" text-anchor="middle" fill="#D97706" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">WEB (IT201)</text>
+          </svg>`;
+
+      case 'web':
+        return `
+          <svg viewBox="0 0 340 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="24" y="18" width="296" height="176" rx="16" fill="#111111"/>
+            <rect x="18" y="12" width="296" height="176" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+            <rect x="18" y="12" width="296" height="34" rx="14" fill="#2563EB" stroke="#111111" stroke-width="2.5"/>
+            <text x="166" y="34" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5">WEB REVISION · HTML CSS ASP.NET</text>
+            <rect x="34" y="58" width="132" height="114" rx="10" fill="#111111"/>
+            <text x="46" y="82" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">&lt;div class="box"&gt;</text>
+            <text x="46" y="102" fill="#34D399" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">  padding: 16px;</text>
+            <text x="46" y="122" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">  @Master Page</text>
+            <text x="46" y="142" fill="#F472B6" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">&lt;/div&gt;</text>
+            <rect x="178" y="58" width="120" height="52" rx="10" fill="#EFF6FF" stroke="#111111" stroke-width="2"/>
+            <text x="238" y="88" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10.5">LIVE COMPILER</text>
+            <rect x="178" y="120" width="120" height="52" rx="10" fill="#ECFDF5" stroke="#111111" stroke-width="2"/>
+            <text x="238" y="150" text-anchor="middle" fill="#059669" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10.5">10 VIDs + PDFs</text>
+          </svg>`;
+
       case 'winforms':
       default:
         return `
