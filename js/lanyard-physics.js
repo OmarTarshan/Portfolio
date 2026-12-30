@@ -185,10 +185,17 @@
       io.observe(hero);
     }
 
-    // Pointer drag & fling
+    // Pointer drag, fling & playful spring tap bounce on mobile/desktop
+    let downX = 0;
+    let downY = 0;
+    let downTime = 0;
+
     cardWrap.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       const rect = stage.getBoundingClientRect();
+      downX = e.clientX;
+      downY = e.clientY;
+      downTime = performance.now();
       state.isDragging = true;
       state.pointerId = e.pointerId;
       state.grabOffsetX = e.clientX - rect.left - state.x;
@@ -228,6 +235,15 @@
       cardWrap.classList.remove('is-dragging');
       try { if (state.pointerId !== null) cardWrap.releasePointerCapture(state.pointerId); } catch (_) {}
       state.pointerId = null;
+
+      // Playful spring bounce when user taps the badge without dragging
+      if (e && Math.hypot(e.clientX - downX, e.clientY - downY) < 10 && performance.now() - downTime < 320) {
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        state.vx += dir * 6.5;
+        state.vy -= 5.2;
+        state.vAngle += -dir * 3.2;
+        startLoop();
+      }
     }
 
     cardWrap.addEventListener('pointerup', endDrag);

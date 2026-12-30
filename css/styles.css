@@ -420,6 +420,12 @@ button {
 }
 .neo-btn-emerald:hover { background: var(--amber); }
 
+.neo-btn-sm {
+  padding: 0.62rem 1rem;
+  font-size: 0.82rem;
+  border-radius: 11px;
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -1939,6 +1945,16 @@ button {
   will-change: transform;
 }
 
+@keyframes letterWave {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); color: var(--ink); }
+  45% { transform: translate3d(0, -14px, 0) rotate(-6deg); color: var(--wave-accent, var(--cobalt)); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); color: var(--ink); }
+}
+
+.talk-letter.is-wave {
+  animation: letterWave 0.56s var(--ease-spring) var(--wave-delay, 0ms) both;
+}
+
 .talk-space { width: 0.25em; }
 
 .contact-sig-img {
@@ -1978,10 +1994,17 @@ button {
 
 @media (min-width: 560px) {
   .social-bento { grid-template-columns: repeat(2, 1fr); }
+  .social-bento .social-card:last-child { grid-column: 1 / -1; }
 }
 
 @media (min-width: 960px) {
-  .social-bento { grid-template-columns: repeat(3, 1fr); }
+  .social-bento { grid-template-columns: repeat(6, 1fr); }
+  .social-bento .social-card:nth-child(1),
+  .social-bento .social-card:nth-child(2),
+  .social-bento .social-card:nth-child(3) { grid-column: span 2; }
+  .social-bento .social-card:nth-child(4),
+  .social-bento .social-card:nth-child(5) { grid-column: span 3; }
+  .social-bento .social-card:last-child { grid-column: span 3; }
 }
 
 .social-card {
@@ -2118,6 +2141,34 @@ button {
   align-items: center;
   justify-content: center;
   font-size: 0.72rem;
+}
+
+/* ---------- Mobile Tactile Tap & Scroll-Active Motion (60fps) ---------- */
+.deck-card:active,
+.social-card:active,
+.skill-pill:active,
+.dock-item:active {
+  transform: translate3d(2px, 2px, 0) scale(0.98);
+  box-shadow: 2px 2px 0px var(--cobalt);
+}
+
+.skill-pill:active {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .skill-group.in-focus {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 8px 8px 0px var(--cobalt);
+  }
+  .arch-console.in-focus {
+    border-color: var(--cobalt);
+  }
+  .deck-card.in-focus {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 11px 11px 0px var(--ink);
+  }
 }
 
 /* ---------- Reduced Motion ---------- */

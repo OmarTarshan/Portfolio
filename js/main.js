@@ -641,6 +641,73 @@
     }
   }
 
+  /* ---------- Latest GitHub Release Direct APK Resolver (Zero-404 Prefetch) ---------- */
+  const apkCache = {}; // { 'OmarTarshan/Mafioso': { apkUrl, repoExists } }
+
+  async function resolveRepoApk(repo, fallbackUrl) {
+    if (apkCache[repo]) return apkCache[repo];
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const apkAsset = Array.isArray(data.assets)
+          ? data.assets.find((a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.apk'))
+          : null;
+        if (apkAsset && apkAsset.browser_download_url) {
+          apkCache[repo] = { apkUrl: apkAsset.browser_download_url, repoExists: true };
+          return apkCache[repo];
+        }
+      }
+    } catch (_) {}
+    apkCache[repo] = { apkUrl: fallbackUrl || '', repoExists: Boolean(fallbackUrl) };
+    return apkCache[repo];
+  }
+
+  function prefetchLatestApks() {
+    const modalRepos = PROJECTS.filter((p) => p.githubRepo);
+    if (!modalRepos.length) return;
+
+    // Fetch public repo list first (HTTP 200) so unpublished repos like Thamra never log a 404
+    fetch('https://api.github.com/users/OmarTarshan/repos?per_page=100', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((repos) => {
+        const existingNames = new Set(
+          Array.isArray(repos) ? repos.map((r) => String(r.full_name || '').toLowerCase()) : []
+        );
+        modalRepos.forEach((p) => {
+          if (existingNames.has(p.githubRepo.toLowerCase())) {
+            resolveRepoApk(p.githubRepo, p.fallbackApkUrl).then(() => {
+              if (activeProject && activeProject.id === p.id) renderModal();
+            });
+          } else {
+            apkCache[p.githubRepo] = { apkUrl: p.fallbackApkUrl || '', repoExists: false };
+          }
+        });
+      })
+      .catch(() => {
+        // Offline / rate-limited fallback
+        modalRepos.forEach((p) => {
+          apkCache[p.githubRepo] = { apkUrl: p.fallbackApkUrl || '', repoExists: Boolean(p.fallbackApkUrl) };
+        });
+      });
+  }
+
+  function triggerDirectApkDownload(url, label) {
+    if (!url) return;
+    showToast(`Downloading ${label}…`);
+    const a = document.createElement('a');
+    a.href = url;
+    a.setAttribute('download', '');
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
   /* ---------- Bilingual Modals (Thamra & Mafioso) ---------- */
   let activeProject = null;
   let activeLang = 'ar';
@@ -680,26 +747,31 @@
 
     const techHtml = activeProject.tech.map((t) => `<span class="project-tag">${t}</span>`).join('');
 
+    const resolved = activeProject.githubRepo ? apkCache[activeProject.githubRepo] : null;
+    const directApkUrl = (resolved && resolved.apkUrl) || activeProject.fallbackApkUrl || '';
+
     let actionsHtml = '';
     if (activeProject.id === 'thamra') {
-      const hasRepo = activeProject.repoUrl && activeProject.repoUrl.trim().length > 0;
-      const hasRel = activeProject.releaseUrl && activeProject.releaseUrl.trim().length > 0;
-      if (hasRel) {
-        actionsHtml += `<a href="${activeProject.releaseUrl}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-emerald"><i class="fa-brands fa-android"></i><span>${copy.releaseCta}</span></a>`;
-      }
-      if (hasRepo) {
-        actionsHtml += `<a href="${activeProject.repoUrl}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark"><i class="fa-brands fa-github"></i><span>${copy.repoCta}</span></a>`;
-      }
-      if (!hasRepo && !hasRel) {
-        actionsHtml += `<span class="modal-status-badge"><i class="fa-brands fa-github"></i><span>${copy.comingSoonBadge}</span></span>`;
+      if (directApkUrl) {
+        actionsHtml = `
+          <button type="button" class="neo-btn neo-btn-emerald" id="modal-direct-apk-btn">
+            <i class="fa-solid fa-download"></i>
+            <span>${copy.apkCta}</span>
+          </button>
+          <a href="${activeProject.repoUrl}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark neo-btn-sm">
+            <i class="fa-brands fa-github"></i>
+            <span>${copy.repoCta}</span>
+          </a>`;
+      } else {
+        actionsHtml = `<span class="modal-status-badge"><i class="fa-brands fa-github"></i><span>${copy.comingSoonBadge}</span></span>`;
       }
     } else if (activeProject.id === 'mafioso') {
       actionsHtml = `
-        <a href="${activeProject.links.releaseLatest}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-emerald">
-          <i class="fa-brands fa-android"></i>
+        <button type="button" class="neo-btn neo-btn-emerald" id="modal-direct-apk-btn">
+          <i class="fa-solid fa-download"></i>
           <span>${copy.apkCta}</span>
-        </a>
-        <a href="${activeProject.links.github}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark">
+        </button>
+        <a href="${activeProject.links.github}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark neo-btn-sm">
           <i class="fa-brands fa-github"></i>
           <span>${copy.githubCta}</span>
         </a>`;
@@ -714,9 +786,16 @@
       <div class="modal-tech-row">${techHtml}</div>
       <div class="modal-footer-actions">
         ${actionsHtml}
-        <button type="button" class="neo-btn neo-btn-light" id="modal-close-footer">${copy.closeCta}</button>
+        <button type="button" class="neo-btn neo-btn-light neo-btn-sm" id="modal-close-footer">${copy.closeCta}</button>
       </div>
     `;
+
+    const directBtn = document.getElementById('modal-direct-apk-btn');
+    if (directBtn && directApkUrl) {
+      directBtn.addEventListener('click', () => {
+        triggerDirectApkDownload(directApkUrl, `${activeProject.id === 'mafioso' ? 'Mafioso' : 'Thamra'}.apk`);
+      });
+    }
 
     const closeFooter = document.getElementById('modal-close-footer');
     if (closeFooter) closeFooter.addEventListener('click', closeProjectModal);
@@ -774,7 +853,7 @@
     });
   }
 
-  /* ---------- Magnetic LET'S TALK. Proximity Headline (GPU Only) ---------- */
+  /* ---------- Magnetic LET'S TALK. (Desktop Hover + Mobile Scroll Wave & Finger Slide) ---------- */
   function initLetsTalk() {
     const el = document.getElementById('lets-talk-headline');
     if (!el) return;
@@ -793,12 +872,36 @@
         span.className = 'talk-letter';
         span.textContent = ch;
         span.dataset.accent = accents[idx % accents.length];
+        span.style.setProperty('--wave-accent', accents[idx % accents.length]);
+        span.style.setProperty('--wave-delay', `${idx * 55}ms`);
         letters.push(span);
       }
       el.appendChild(span);
     });
 
-    if (prefersReducedMotion || !isFinePointer) return;
+    if (prefersReducedMotion) return;
+
+    // Automatic colorful letter wave when scrolling into view (great on mobile & desktop!)
+    function playLetterWave() {
+      letters.forEach((span) => span.classList.remove('is-wave'));
+      void el.offsetWidth;
+      letters.forEach((span) => span.classList.add('is-wave'));
+      setTimeout(() => {
+        letters.forEach((span) => span.classList.remove('is-wave'));
+      }, letters.length * 55 + 650);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const waveIo = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            playLetterWave();
+          }
+        },
+        { threshold: 0.45 }
+      );
+      waveIo.observe(el);
+    }
 
     let cachedRects = [];
     function cacheRects() {
@@ -808,33 +911,74 @@
       });
     }
 
-    el.addEventListener('pointerenter', cacheRects);
-    el.addEventListener('pointermove', (e) => {
+    function applyProximity(clientX, clientY, radius) {
       if (!cachedRects.length) cacheRects();
       letters.forEach((span, i) => {
         const { cx, cy } = cachedRects[i];
-        const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-        const radius = 145;
+        const dist = Math.hypot(clientX - cx, clientY - cy);
         if (dist < radius) {
           const p = 1 - dist / radius;
-          const lift = -p * 14;
-          const tilt = ((e.clientX - cx) / radius) * 12 * p;
+          const lift = -p * 15;
+          const tilt = ((clientX - cx) / radius) * 13 * p;
           span.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
-          span.style.color = p > 0.45 ? span.dataset.accent : '#111111';
+          span.style.color = p > 0.35 ? span.dataset.accent : '#111111';
         } else {
           span.style.transform = '';
           span.style.color = '';
         }
       });
-    });
+    }
 
-    el.addEventListener('pointerleave', () => {
+    function resetLetters() {
       cachedRects = [];
       letters.forEach((span) => {
         span.style.transform = '';
         span.style.color = '';
       });
-    });
+    }
+
+    // Desktop hover
+    if (isFinePointer) {
+      el.addEventListener('pointerenter', cacheRects);
+      el.addEventListener('pointermove', (e) => applyProximity(e.clientX, e.clientY, 145));
+      el.addEventListener('pointerleave', resetLetters);
+    }
+
+    // Mobile touch tap & finger slide across letters
+    el.addEventListener('touchstart', (e) => {
+      if (!e.touches.length) return;
+      cacheRects();
+      applyProximity(e.touches[0].clientX, e.touches[0].clientY, 95);
+    }, { passive: true });
+
+    el.addEventListener('touchmove', (e) => {
+      if (!e.touches.length) return;
+      applyProximity(e.touches[0].clientX, e.touches[0].clientY, 95);
+    }, { passive: true });
+
+    el.addEventListener('touchend', () => {
+      setTimeout(resetLetters, 180);
+    }, { passive: true });
+
+    el.addEventListener('touchcancel', resetLetters, { passive: true });
+  }
+
+  /* ---------- Mobile Scroll-Active Card Focus (60fps IntersectionObserver) ---------- */
+  function initMobileScrollMotion() {
+    if (prefersReducedMotion || isFinePointer || !('IntersectionObserver' in window)) return;
+    const targets = document.querySelectorAll('.skill-group, .arch-console, .deck-card');
+    if (!targets.length) return;
+
+    const focusIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('in-focus', entry.isIntersecting);
+        });
+      },
+      { threshold: 0.35, rootMargin: '-18% 0px -18% 0px' }
+    );
+
+    targets.forEach((t) => focusIo.observe(t));
   }
 
   /* ---------- Lightweight IntersectionObserver Scroll Reveals ---------- */
@@ -869,7 +1013,9 @@
     initArchConsole();
     initProjects();
     initModals();
+    prefetchLatestApks();
     initLetsTalk();
     initScrollReveals();
+    initMobileScrollMotion();
   });
 })();

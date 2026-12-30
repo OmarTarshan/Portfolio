@@ -32,9 +32,9 @@ window.PROJECTS_DATA = [
     tech: ['Flutter', 'Dart', 'Cloud Database', 'AI APIs', 'Offline-First'],
     interaction: 'modal',
     screenshots: [], // Optional: add screenshot paths later
-    // Drop Thamra's standalone repo or release links here when published:
-    repoUrl: '',
-    releaseUrl: '',
+    githubRepo: 'OmarTarshan/Thamra',
+    repoUrl: 'https://github.com/OmarTarshan/Thamra',
+    fallbackApkUrl: '',
     modal: {
       defaultLang: 'ar',
       headerMeta: 'FLUTTER NATIVE · ANDROID · RTL',
@@ -83,8 +83,8 @@ window.PROJECTS_DATA = [
         ],
         stackTitle: 'التقنيات والمعمارية',
         comingSoonBadge: 'قريبًا على GitHub',
-        repoCta: 'مستودع GitHub',
-        releaseCta: 'تحميل الإصدار',
+        repoCta: 'GitHub',
+        apkCta: 'تحميل Thamra APK',
         closeCta: 'إغلاق'
       },
       en: {
@@ -126,8 +126,8 @@ window.PROJECTS_DATA = [
         ],
         stackTitle: 'Tech & Architecture',
         comingSoonBadge: 'Coming Soon on GitHub',
-        repoCta: 'GitHub Repo',
-        releaseCta: 'Download Release',
+        repoCta: 'GitHub',
+        apkCta: 'Download Thamra APK',
         closeCta: 'Close'
       }
     }
@@ -145,8 +145,9 @@ window.PROJECTS_DATA = [
     tech: ['Flutter Native', 'Real-Time Sync', 'AI Cloud APIs', 'Hybrid QR', 'Android'],
     interaction: 'modal',
     screenshots: [],
+    githubRepo: 'OmarTarshan/Mafioso',
+    fallbackApkUrl: 'https://github.com/OmarTarshan/Mafioso/releases/latest/download/Mafioso.apk',
     links: {
-      releaseLatest: 'https://github.com/OmarTarshan/Mafioso/releases/latest',
       github: 'https://github.com/OmarTarshan/Mafioso'
     },
     modal: {
@@ -268,8 +269,8 @@ window.PROJECTS_DATA = [
       'Interactive bilingual electronics study & exam revision platform featuring simplified lecture summaries, step-by-step solved numerical problems, an 80-question practice bank, timed exams, and a formula library.',
     tech: ['HTML5', 'CSS3', 'Vanilla JS', 'AR/EN Bilingual'],
     interaction: 'link',
-    // Paste your Electronics Revision GitHub Pages URL once published:
-    liveUrl: '',
+    liveUrl: 'https://omartarshan.github.io/Electronics/',
+    repoUrl: 'https://github.com/OmarTarshan/Electronics',
     ctaLabel: 'Open Revision Hub'
   },
   {
