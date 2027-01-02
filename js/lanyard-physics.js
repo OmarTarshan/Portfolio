@@ -1,10 +1,3 @@
-/**
- * Omar Tarshan Portfolio v3 — 60fps Off-Screen-Pausing Lanyard Physics
- * ---------------------------------------------------------------------
- * Runs requestAnimationFrame ONLY while #hero is visible in the viewport
- * (via IntersectionObserver), guaranteeing zero off-screen CPU/GPU overhead.
- */
-
 (function () {
   'use strict';
 
@@ -87,7 +80,6 @@
       return;
     }
 
-    // Deliberate choreographed drop-in bounce (timed so the eye catches the drop after initial paint)
     measure();
     state.x = anchorX + 20;
     state.y = anchorY - 110;
@@ -172,7 +164,6 @@
       rafId = requestAnimationFrame(step);
     }
 
-    // Pause physics loop automatically when hero scrolls out of viewport
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -185,7 +176,6 @@
       io.observe(hero);
     }
 
-    // Pointer drag, fling & playful spring tap bounce on mobile/desktop
     let downX = 0;
     let downY = 0;
     let downTime = 0;
@@ -236,7 +226,6 @@
       try { if (state.pointerId !== null) cardWrap.releasePointerCapture(state.pointerId); } catch (_) {}
       state.pointerId = null;
 
-      // Playful spring bounce when user taps the badge without dragging
       if (e && Math.hypot(e.clientX - downX, e.clientY - downY) < 10 && performance.now() - downTime < 320) {
         const dir = Math.random() > 0.5 ? 1 : -1;
         state.vx += dir * 6.5;

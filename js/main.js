@@ -1,10 +1,3 @@
-/**
- * Omar Tarshan Portfolio v3 — Motion, Interactive Console, Deck/Index & Modals
- * ----------------------------------------------------------------------------
- * Engineered for 60fps: GPU-composited transforms only, throttled scroll via rAF,
- * and automatic pausing of off-screen animations.
- */
-
 (function () {
   'use strict';
 
@@ -17,7 +10,6 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- Toast ---------- */
   let toastTimer = null;
   function showToast(msg) {
     const toast = document.getElementById('toast');
@@ -29,9 +21,7 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  /* ---------- Central WhatsApp & Copy Email Wiring ---------- */
   function initContactWiring() {
-    // Wire all WhatsApp triggers from single central config constant (zero phone number in visible text)
     document.querySelectorAll('[data-whatsapp-link]').forEach((a) => {
       a.setAttribute('href', CONFIG.whatsappUrl);
     });
@@ -66,14 +56,12 @@
     });
   }
 
-  /* ---------- Scroll Progress Hairline & Floating Top Dock ---------- */
   function initScrollAndDock() {
     const progressBar = document.getElementById('scroll-progress');
     const dockItems = document.querySelectorAll('.dock-item[data-section]');
     const sectionIds = ['hero', 'about', 'stack', 'projects', 'contact'];
     const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-    // Mobile Top Dock Drawer
     const menuBtn = document.getElementById('dock-menu-btn');
     const mobilePanel = document.getElementById('dock-mobile-panel');
     const openIcon = document.getElementById('dock-open-icon');
@@ -130,7 +118,6 @@
     update();
   }
 
-  /* ---------- Deliberate First-Second Hero Opening Choreography ---------- */
   function initHeroEntrance() {
     const hero = document.getElementById('hero');
     if (!hero) return;
@@ -145,7 +132,6 @@
     });
   }
 
-  /* ---------- Magnetic Buttons (GPU Transform Only, Desktop Fine Pointer) ---------- */
   function initMagneticButtons() {
     if (prefersReducedMotion || !isFinePointer) return;
     document.querySelectorAll('.magnetic').forEach((btn) => {
@@ -161,7 +147,6 @@
     });
   }
 
-  /* ---------- Typewriter Role Rotator (Pauses When Hero Is Off-Screen) ---------- */
   function initTypewriter() {
     const el = document.getElementById('typewriter-text');
     const hero = document.getElementById('hero');
@@ -233,7 +218,6 @@
     schedule(1800);
   }
 
-  /* ---------- B. Interactive Full-Stack Architecture Console ---------- */
   function initArchConsole() {
     const consoleEl = document.getElementById('arch-console');
     const tabs = document.querySelectorAll('.console-tab[data-arch-tab]');
@@ -346,7 +330,6 @@
       });
     }
 
-    // Subtle cursor-aware sheen (desktop fine pointer only)
     if (isFinePointer && !prefersReducedMotion) {
       consoleEl.addEventListener('pointermove', (e) => {
         const r = consoleEl.getBoundingClientRect();
@@ -358,7 +341,6 @@
     renderTab('frontend', false);
   }
 
-  /* ---------- Finished Neo-Brutalist SVG Covers (6 Projects) ---------- */
   function getCoverSvg(type) {
     switch (type) {
       case 'thamra':
@@ -524,7 +506,6 @@
     }
   }
 
-  /* ---------- D. Projects: Sticky Stacking Deck + Interactive Hover Index ---------- */
   function initProjects() {
     const deckEl = document.getElementById('projects-deck');
     const indexListEl = document.getElementById('projects-index-list');
@@ -535,7 +516,6 @@
 
     if (!deckEl || !indexListEl) return;
 
-    // Render Deck View
     deckEl.innerHTML = PROJECTS.map((proj, idx) => {
       const isModal = proj.interaction === 'modal';
       const hasUrl = !isModal && proj.liveUrl && proj.liveUrl.trim().length > 0;
@@ -584,7 +564,6 @@
         </div>`;
     }).join('');
 
-    // Render Index View
     indexListEl.innerHTML = PROJECTS.map((proj) => {
       const isModal = proj.interaction === 'modal';
       const hasUrl = !isModal && proj.liveUrl && proj.liveUrl.trim().length > 0;
@@ -613,7 +592,6 @@
         >${inner}</a>`;
     }).join('');
 
-    // Wire triggers across both views
     document.querySelectorAll('[data-modal-project]').forEach((el) => {
       el.addEventListener('click', () => openProjectModal(el.dataset.modalProject));
     });
@@ -625,7 +603,6 @@
       });
     });
 
-    // View Switcher
     function setView(mode) {
       const isDeck = mode === 'deck';
       deckEl.hidden = !isDeck;
@@ -644,7 +621,6 @@
     if (btnDeck) btnDeck.addEventListener('click', () => setView('deck'));
     if (btnIndex) btnIndex.addEventListener('click', () => setView('index'));
 
-    // Desktop Hover Floating Preview Card in Index View
     if (previewCard && isFinePointer && !prefersReducedMotion) {
       const previewVisual = previewCard.querySelector('.hover-preview-visual');
       const previewTitle = previewCard.querySelector('[data-preview-title]');
@@ -676,8 +652,7 @@
     }
   }
 
-  /* ---------- Latest GitHub Release Direct APK Resolver (Zero-404 Prefetch) ---------- */
-  const apkCache = {}; // { 'OmarTarshan/Mafioso': { apkUrl, repoExists } }
+  const apkCache = {};
 
   async function resolveRepoApk(repo, fallbackUrl) {
     if (apkCache[repo]) return apkCache[repo];
@@ -704,7 +679,6 @@
     const modalRepos = PROJECTS.filter((p) => p.githubRepo);
     if (!modalRepos.length) return;
 
-    // Fetch public repo list first (HTTP 200) so unpublished repos like Thamra never log a 404
     fetch('https://api.github.com/users/OmarTarshan/repos?per_page=100', {
       headers: { Accept: 'application/vnd.github+json' }
     })
@@ -724,7 +698,6 @@
         });
       })
       .catch(() => {
-        // Offline / rate-limited fallback
         modalRepos.forEach((p) => {
           apkCache[p.githubRepo] = { apkUrl: p.fallbackApkUrl || '', repoExists: Boolean(p.fallbackApkUrl) };
         });
@@ -743,7 +716,6 @@
     document.body.removeChild(a);
   }
 
-  /* ---------- Bilingual Modals (Thamra & Mafioso) ---------- */
   let activeProject = null;
   let activeLang = 'ar';
 
@@ -880,7 +852,6 @@
     });
   }
 
-  /* ---------- Magnetic LET'S TALK. (Desktop Hover + Mobile Scroll Wave & Finger Slide) ---------- */
   function initLetsTalk() {
     const el = document.getElementById('lets-talk-headline');
     if (!el) return;
@@ -908,7 +879,6 @@
 
     if (prefersReducedMotion) return;
 
-    // Automatic colorful letter wave when scrolling into view (great on mobile & desktop!)
     function playLetterWave() {
       letters.forEach((span) => span.classList.remove('is-wave'));
       void el.offsetWidth;
@@ -964,14 +934,12 @@
       });
     }
 
-    // Desktop hover
     if (isFinePointer) {
       el.addEventListener('pointerenter', cacheRects);
       el.addEventListener('pointermove', (e) => applyProximity(e.clientX, e.clientY, 145));
       el.addEventListener('pointerleave', resetLetters);
     }
 
-    // Mobile touch tap & finger slide across letters
     el.addEventListener('touchstart', (e) => {
       if (!e.touches.length) return;
       cacheRects();
@@ -990,7 +958,6 @@
     el.addEventListener('touchcancel', resetLetters, { passive: true });
   }
 
-  /* ---------- Mobile Scroll-Active Card Focus (60fps IntersectionObserver) ---------- */
   function initMobileScrollMotion() {
     if (prefersReducedMotion || isFinePointer || !('IntersectionObserver' in window)) return;
     const targets = document.querySelectorAll('.skill-group, .arch-console, .deck-card');
@@ -1008,7 +975,6 @@
     targets.forEach((t) => focusIo.observe(t));
   }
 
-  /* ---------- Lightweight IntersectionObserver Scroll Reveals ---------- */
   function initScrollReveals() {
     const items = document.querySelectorAll('.reveal');
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {

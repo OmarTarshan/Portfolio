@@ -1,12 +1,5 @@
-/**
- * Omar Tarshan Portfolio v3 — Verified Site Config & 7 Projects Data
- * ------------------------------------------------------------------
- * All live URLs verified against github.com/OmarTarshan public repos.
- */
-
 window.PORTFOLIO_CONFIG = {
   email: 'omarturshan9@gmail.com',
-  // Official WhatsApp username link (phone number never exposed)
   whatsappUrl: 'https://wa.me/Omar_Tarshan',
   whatsappHandle: 'Omar_Tarshan',
   socials: {
@@ -31,7 +24,7 @@ window.PROJECTS_DATA = [
       'Native Arabic Android productivity app combining daily tasks, personal workspace, focus timer, and an AI assistant with offline-first storage and cloud database sync.',
     tech: ['Flutter', 'Dart', 'Cloud Database', 'AI APIs', 'Offline-First'],
     interaction: 'modal',
-    screenshots: [], // Optional: add screenshot paths later
+    screenshots: [],
     githubRepo: 'OmarTarshan/Thamra',
     fallbackApkUrl: 'https://github.com/OmarTarshan/Thamra/releases/latest/download/Thamra.apk',
     modal: {

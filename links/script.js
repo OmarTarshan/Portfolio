@@ -1,9 +1,3 @@
-/**
- * Omar Tarshan — Standalone Bio-Link Micro-Site Script
- * Handles entrance choreography, 3D portrait tilt, role typewriter,
- * central WhatsApp username wiring, one-click Copy Email, and SVG QR modal.
- */
-
 (function () {
   'use strict';
 
@@ -18,7 +12,6 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Trigger deliberate choreographed entrance after initial paint
   const app = document.getElementById('bio-app');
   if (app) {
     if (prefersReducedMotion) {
@@ -30,12 +23,10 @@
     }
   }
 
-  // Wire official WhatsApp username link
   document.querySelectorAll('[data-whatsapp-link]').forEach((a) => {
     a.setAttribute('href', LINKS_CONFIG.whatsappUrl);
   });
 
-  // Lively Spring-Interpolated Layered 3D Portrait Tilt & Parallax (Desktop Hover + Mobile Touch Drag)
   const stage = document.getElementById('portrait-stage');
   const tilt = document.getElementById('portrait-tilt');
   const backing = document.getElementById('portrait-backing');
@@ -146,7 +137,6 @@
     });
   }
 
-  // Live Rotating Typewriter Status Bar + Skill Tag Micro-Caption Override
   const typedEl = document.getElementById('bio-typewriter');
   let captionOverrideUntil = 0;
 
@@ -190,7 +180,6 @@
     setTimeout(tick, 2000);
   }
 
-  // Interactive Skill Tags: Press-and-Hold Squash/Invert + Release Pop + Status Caption Flash
   document.querySelectorAll('.mtag[data-caption]').forEach((tag) => {
     function flashCaption() {
       if (!typedEl) return;
@@ -220,7 +209,6 @@
     tag.addEventListener('click', flashCaption);
   });
 
-  // Toast helper
   let toastTimer = null;
   function showToast(msg) {
     const t = document.getElementById('bio-toast');
@@ -232,7 +220,6 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
-  // One-click Copy Email
   const copyBtn = document.getElementById('btn-copy-email');
   const emailTitle = document.getElementById('email-title');
   if (copyBtn && emailTitle) {
@@ -248,7 +235,6 @@
     });
   }
 
-  // Self-contained Version-3 QR SVG generator
   function makeQrSvg(text) {
     const EXP = new Array(256);
     const LOG = new Array(256);
